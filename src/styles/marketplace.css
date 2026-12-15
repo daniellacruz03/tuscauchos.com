@@ -1,0 +1,2994 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   TUSCAUCHOS.COM — REDISEÑO SOBRIO MARKETPLACE (BOCETO C + LOGO BOCETO A)
+   Inspirado en Mercado Libre / Amazon: claro, práctico, sin estética IA.
+═══════════════════════════════════════════════════════════════════════ */
+
+:root {
+    --mk-navy:       #1B2A4A;
+    --mk-navy-hover: #24375F;
+    --mk-bg:         #F2F3F5;
+    --mk-surface:    #FFFFFF;
+    --mk-border:     #E5E7EB;
+    --mk-border-md:  #D1D5DB;
+    --mk-text:       #111827;
+    --mk-text-sub:   #4B5563;
+    --mk-text-muted: #6B7280;
+    --mk-blue:       #2563EB;
+    --mk-blue-hover: #1D4ED8;
+    --mk-blue-soft:  #EFF6FF;
+    --mk-red:        #EF4444;
+    --mk-green:      #15803D;
+    --mk-green-bg:   #E8F7EE;
+    --mk-amber:      #B45309;
+    --mk-amber-bg:   #FEF3C7;
+    --mk-danger:     #B91C1C;
+    --mk-danger-bg:  #FEE2E2;
+    --mk-nav-h:      64px;
+    --mk-subnav-h:   44px;
+}
+
+/* ── Base (Catálogo modo claro sobrio) ───────────────────────────────── */
+body:not(.app-wizard-mode) {
+    background: var(--mk-bg) !important;
+    color: var(--mk-text) !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    padding-top: calc(var(--mk-nav-h) + var(--mk-subnav-h)) !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   LOGO CON NEUMÁTICO EXACTO (BOCETO A — ALINEACIÓN ÓPTICA)
+═══════════════════════════════════════════════════════════════════════ */
+.brand-css-logo {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 9px !important;
+    text-shadow: none !important;
+    text-decoration: none;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.brand-tire-icon {
+    width: 31px !important;
+    height: 36px !important;
+    flex-shrink: 0;
+    display: block !important;
+    object-fit: contain;
+}
+
+.brand-wordmark {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    padding-top: 3px;
+    line-height: 1;
+}
+
+.brand-title-main {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-style: italic;
+    font-size: 1.32rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    color: #FFFFFF;
+    line-height: 0.92;
+}
+
+.brand-title-com {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-style: italic;
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: #DC4349;
+    letter-spacing: 0.01em;
+    margin-top: 2px;
+    margin-right: 1px;
+    line-height: 0.9;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   CABECERA NAVY + BUSCADOR INTEGRADO (ESCRITORIO)
+═══════════════════════════════════════════════════════════════════════ */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--mk-nav-h) !important;
+    background: var(--mk-navy) !important;
+    border-bottom: none !important;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.14) !important;
+    z-index: 120;
+}
+
+.navbar-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    height: 100%;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* Buscador blanco limpio dentro de la cabecera */
+.navbar .search-wrap {
+    flex: 1;
+    max-width: 580px;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.navbar .search-icon {
+    position: absolute;
+    left: 13px;
+    width: 17px;
+    height: 17px;
+    color: var(--mk-text-muted) !important;
+    pointer-events: none;
+}
+
+.navbar .search-input {
+    width: 100%;
+    height: 40px !important;
+    padding: 0 14px 0 40px !important;
+    background: #FFFFFF !important;
+    color: var(--mk-text) !important;
+    border: 1px solid transparent !important;
+    border-radius: 8px !important;
+    font-family: inherit;
+    font-size: 0.92rem !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08) !important;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.navbar .search-input::placeholder {
+    color: #9CA3AF !important;
+}
+
+.navbar .search-input:focus {
+    outline: none !important;
+    border-color: #93C5FD !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25) !important;
+}
+
+/* Acciones derecha en escritorio */
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.nav-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 11px;
+    border-radius: 7px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #F3F4F6;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s ease, border-color 0.15s ease;
+    position: relative;
+}
+
+.nav-action-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #FFFFFF;
+}
+
+.nav-wa-link svg {
+    color: #4ADE80;
+}
+
+.desktop-cart-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--mk-blue);
+    color: #FFFFFF;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.desktop-cart-badge.hidden {
+    display: none;
+}
+
+/* ── Sub-barra blanca de categorías (Escritorio) ─────────────────────── */
+.topbar {
+    position: fixed;
+    top: var(--mk-nav-h) !important;
+    left: 0;
+    right: 0;
+    height: var(--mk-subnav-h) !important;
+    background: var(--mk-surface) !important;
+    border-bottom: 1px solid var(--mk-border) !important;
+    box-shadow: none !important;
+    z-index: 110;
+}
+
+.topbar-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    height: 100%;
+    padding: 0 20px !important;
+    display: flex;
+    align-items: center;
+}
+
+.topbar .nav-links {
+    display: flex !important;
+    align-items: center;
+    gap: 4px;
+    height: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.topbar .nav-links::-webkit-scrollbar {
+    display: none;
+}
+
+.topbar .nav-link {
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 12px !important;
+    font-size: 0.86rem !important;
+    font-weight: 500 !important;
+    color: var(--mk-text-sub) !important;
+    border-bottom: 2px solid transparent !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    white-space: nowrap;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.topbar .nav-link:hover {
+    color: var(--mk-text) !important;
+    background: transparent !important;
+}
+
+.topbar .nav-link.active {
+    color: var(--mk-navy) !important;
+    font-weight: 700 !important;
+    border-bottom: 2.5px solid var(--mk-navy) !important;
+    background: transparent !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   LAYOUT PRINCIPAL Y SIDEBAR SOBRIO (ESCRITORIO)
+═══════════════════════════════════════════════════════════════════════ */
+.layout {
+    max-width: 1320px !important;
+    margin: 0 auto !important;
+    padding: 20px 20px 60px !important;
+    display: grid !important;
+    grid-template-columns: 230px 1fr !important;
+    gap: 20px !important;
+    align-items: start !important;
+}
+
+.sidebar {
+    position: sticky;
+    top: calc(var(--mk-nav-h) + var(--mk-subnav-h) + 16px) !important;
+    background: var(--mk-surface) !important;
+    border: 1px solid var(--mk-border) !important;
+    border-radius: 10px !important;
+    padding: 16px !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
+.sidebar-section {
+    padding-bottom: 14px !important;
+    margin-bottom: 14px !important;
+    border-bottom: 1px solid var(--mk-border) !important;
+}
+
+.sidebar-section:last-of-type {
+    border-bottom: none !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+.sidebar-title {
+    font-family: inherit !important;
+    font-size: 0.85rem !important;
+    font-weight: 700 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    color: var(--mk-text) !important;
+    margin-bottom: 10px !important;
+}
+
+.filter-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px !important;
+}
+
+.sidebar .filter-item {
+    padding: 6px 10px !important;
+    border-radius: 6px !important;
+    font-size: 0.85rem !important;
+    font-weight: 500 !important;
+    color: var(--mk-text-sub) !important;
+    background: transparent !important;
+    border: none !important;
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease;
+}
+
+.sidebar .filter-item:hover {
+    background: #F3F4F6 !important;
+    color: var(--mk-text) !important;
+}
+
+.sidebar .filter-item.active {
+    background: #F1F5F9 !important;
+    color: var(--mk-navy) !important;
+    font-weight: 700 !important;
+    border-left: 2.5px solid var(--mk-navy) !important;
+    border-radius: 0 6px 6px 0 !important;
+    padding-left: 8px !important;
+}
+
+.sidebar-label {
+    color: var(--mk-text-sub) !important;
+    font-size: 0.8rem !important;
+}
+
+.finder-select {
+    background: #FFFFFF !important;
+    color: var(--mk-text) !important;
+    border: 1px solid var(--mk-border-md) !important;
+    border-radius: 7px !important;
+    padding: 8px 10px !important;
+    font-size: 0.86rem !important;
+}
+
+.btn-reset {
+    width: 100%;
+    margin-top: 12px;
+    padding: 8px 12px !important;
+    background: #FFFFFF !important;
+    color: var(--mk-text-sub) !important;
+    border: 1px solid var(--mk-border-md) !important;
+    border-radius: 7px !important;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+}
+
+.btn-reset:hover {
+    background: #F9FAFB !important;
+    color: var(--mk-text) !important;
+}
+
+/* ── Content Header & Banners ────────────────────────────────────────── */
+.content {
+    min-width: 0;
+}
+
+.content-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px !important;
+    padding: 0 2px !important;
+}
+
+.result-count {
+    font-size: 0.85rem !important;
+    font-weight: 500 !important;
+    color: var(--mk-text-muted) !important;
+}
+
+/* Barra de vehículo activo (modo claro sobrio) */
+.active-vehicle-bar {
+    background: var(--mk-surface) !important;
+    border: 1px solid #BFDBFE !important;
+    border-left: 4px solid var(--mk-blue) !important;
+    border-radius: 10px !important;
+    padding: 10px 14px !important;
+    margin-bottom: 14px !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
+.active-v-name {
+    color: var(--mk-text) !important;
+    font-weight: 700 !important;
+}
+
+.active-v-measure {
+    color: var(--mk-text-muted) !important;
+}
+
+.btn-edit-vehicle {
+    background: var(--mk-blue-soft) !important;
+    color: var(--mk-blue) !important;
+    border: 1px solid #BFDBFE !important;
+    border-radius: 7px !important;
+    font-weight: 600 !important;
+}
+
+/* Buscadores de Forros / Tripas */
+.forros-finder-banner {
+    background: var(--mk-surface) !important;
+    border: 1px solid var(--mk-border) !important;
+    border-radius: 10px !important;
+    padding: 14px 16px !important;
+    margin-bottom: 14px !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
+.forros-finder-title {
+    color: var(--mk-text) !important;
+    font-weight: 700 !important;
+}
+
+.forros-field label {
+    color: var(--mk-text-sub) !important;
+}
+
+.btn-forros-reset {
+    background: #FFFFFF !important;
+    color: var(--mk-text-sub) !important;
+    border: 1px solid var(--mk-border-md) !important;
+    border-radius: 7px !important;
+}
+
+/* Separadores de sección de medida del vehículo */
+.catalog-section-banner {
+    grid-column: 1 / -1;
+    background: var(--mk-surface) !important;
+    border: 1px solid var(--mk-border) !important;
+    border-radius: 8px !important;
+    padding: 10px 14px !important;
+    color: var(--mk-text) !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.catalog-section-banner.matched {
+    background: var(--mk-blue-soft) !important;
+    border-color: #BFDBFE !important;
+    color: #1E40AF !important;
+}
+
+.catalog-section-banner .csb-count {
+    margin-left: auto;
+    font-size: 0.8rem;
+    color: var(--mk-text-muted);
+    background: transparent !important;
+}
+
+/* Sin resultados */
+.no-results {
+    background: var(--mk-surface) !important;
+    border: 1px solid var(--mk-border) !important;
+    border-radius: 12px !important;
+    padding: 48px 20px !important;
+    text-align: center;
+}
+
+.no-results-icon {
+    color: var(--mk-text-muted) !important;
+}
+
+.no-results-msg {
+    color: var(--mk-text) !important;
+    font-weight: 600 !important;
+}
+
+.btn-reset-inline {
+    background: var(--mk-blue) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 9px 18px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   TARJETAS DE PRODUCTO (ESTILO LIMPIO MERCADO LIBRE)
+═══════════════════════════════════════════════════════════════════════ */
+.product-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+}
+
+.product-card {
+    background: var(--mk-surface) !important;
+    border: 1px solid #EAECEF !important;
+    border-radius: 8px !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+    transition: box-shadow 0.16s ease, border-color 0.16s ease !important;
+    overflow: hidden !important;
+    transform: none !important;
+}
+
+.product-card:hover {
+    border-color: #D1D5DB !important;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08) !important;
+    transform: none !important;
+}
+
+.product-card.vehicle-match {
+    border-color: #93C5FD !important;
+    box-shadow: 0 1px 4px rgba(37, 99, 235, 0.12) !important;
+}
+
+/* Foto cuadrada completa arriba (estilo Mercado Libre) */
+.card-img-wrap {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 1 / 1 !important;
+    flex-shrink: 0 !important;
+    background: #F8FAFC !important;
+    border-radius: 0 !important;
+    border: none !important;
+    border-bottom: 1px solid #F1F3F5 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative;
+    overflow: hidden !important;
+}
+
+.product-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    display: block;
+    transition: transform 0.2s ease;
+}
+
+.product-card:hover .product-img {
+    transform: scale(1.03);
+}
+
+.card-img-placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    background: #F8FAFC !important;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: #9CA3AF !important;
+    font-size: 0.72rem;
+}
+
+/* Insignia naranja estilo Mercado Libre: solo cuando quedan < 4 unidades */
+.ml-low-stock-badge {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    z-index: 2;
+    background: #FF6B2C;
+    color: #FFFFFF;
+    font-size: 0.67rem;
+    font-weight: 700;
+    line-height: 1;
+    padding: 4px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.01em;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+.ml-low-stock-badge--sm {
+    left: 5px;
+    bottom: 5px;
+    font-size: 0.6rem;
+    padding: 3px 5px;
+}
+
+/* Cuerpo limpio estilo Mercado Libre: Título -> Precio -> Montaje gratis */
+.card-body {
+    flex: 1 !important;
+    min-width: 0 !important;
+    padding: 10px 12px 13px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    gap: 5px !important;
+    background: #FFFFFF !important;
+}
+
+.ml-title {
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: #333333;
+    line-height: 1.32;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 2.64em;
+}
+
+.ml-title-main,
+.ml-title-brand {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ml-title-brand {
+    color: #555555;
+}
+
+.ml-price {
+    display: inline-flex;
+    align-items: flex-start;
+    color: #1A1A1A;
+    font-weight: 400;
+    line-height: 1;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+}
+
+.ml-price-sym {
+    font-size: 1.24rem;
+    font-weight: 400;
+    margin-right: 3px;
+}
+
+.ml-price-int {
+    font-size: 1.38rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+}
+
+.ml-price-cents {
+    font-size: 0.74rem;
+    font-weight: 400;
+    line-height: 1;
+    margin-top: 2px;
+    margin-left: 1px;
+}
+
+.ml-price--sm .ml-price-sym {
+    font-size: 1.02rem;
+    margin-right: 2px;
+}
+
+.ml-price--sm .ml-price-int {
+    font-size: 1.14rem;
+}
+
+.ml-price--sm .ml-price-cents {
+    font-size: 0.64rem;
+    margin-top: 1px;
+}
+
+.ml-benefit {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #00A650;
+    line-height: 1.2;
+    margin-top: 1px;
+}
+
+.ml-benefit--sm {
+    font-size: 0.72rem;
+}
+
+.card-title-main {
+    font-family: inherit !important;
+    font-size: 0.96rem !important;
+    font-weight: 700 !important;
+    color: var(--mk-text) !important;
+    line-height: 1.28 !important;
+    margin: 0 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.card-subtitle {
+    font-size: 0.79rem !important;
+    font-weight: 400 !important;
+    color: var(--mk-text-muted) !important;
+    line-height: 1.3 !important;
+    margin: 1px 0 4px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-pricing {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 1px !important;
+    margin: 2px 0 8px !important;
+}
+
+.card-price-main {
+    font-family: inherit !important;
+    font-size: 1.25rem !important;
+    font-weight: 800 !important;
+    color: var(--mk-text) !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.02em;
+}
+
+.card-price-label {
+    font-size: 0.74rem !important;
+    font-weight: 500 !important;
+    color: var(--mk-text-muted) !important;
+    text-transform: none !important;
+}
+
+/* Fila inferior: Badge Disponible + Botón Hacer Cita */
+.card-footer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    margin-top: auto !important;
+    padding-top: 0 !important;
+    border-top: none !important;
+}
+
+.card-stock {
+    display: inline-flex !important;
+    align-items: center !important;
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    padding: 4px 10px !important;
+    border-radius: 6px !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    border: none !important;
+    white-space: nowrap;
+}
+
+.card-stock.in-stock {
+    background: var(--mk-green-bg) !important;
+    color: var(--mk-green) !important;
+}
+
+.card-stock.low-stock {
+    background: var(--mk-amber-bg) !important;
+    color: var(--mk-amber) !important;
+}
+
+.card-stock.no-stock {
+    background: var(--mk-danger-bg) !important;
+    color: var(--mk-danger) !important;
+}
+
+.card-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 14px;
+    border-radius: 7px;
+    background: var(--mk-blue);
+    color: #FFFFFF !important;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.15s ease;
+}
+
+.card-cta-btn:hover {
+    background: var(--mk-blue-hover);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   BARRA DE CHIPS MÓVIL (EXACTA AL BOCETO C)
+═══════════════════════════════════════════════════════════════════════ */
+.mobile-filter-bar {
+    display: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   MODAL DE DETALLE DE PRODUCTO (EXACTO AL BOCETO C — TELÉFONO DERECHO)
+═══════════════════════════════════════════════════════════════════════ */
+.zoom-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.zoom-modal.hidden {
+    display: none !important;
+}
+
+.zoom-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55) !important;
+    backdrop-filter: none !important;
+}
+
+.zoom-modal-content.app-modal-view {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 500px !important;
+    height: min(92dvh, 820px) !important;
+    max-height: 92dvh !important;
+    background: var(--mk-surface) !important;
+    color: var(--mk-text) !important;
+    border-radius: 14px !important;
+    border: 1px solid var(--mk-border) !important;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+}
+
+/* 1. Header limpio blanco */
+.app-modal-header {
+    background: var(--mk-surface) !important;
+    border-bottom: 1px solid #F3F4F6 !important;
+    padding: 12px 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-shrink: 0;
+}
+
+.app-btn-back,
+.app-btn-icon {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    border: none !important;
+    color: var(--mk-text) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.app-btn-back:hover,
+.app-btn-icon:hover {
+    background: #F3F4F6 !important;
+}
+
+.app-btn-icon.is-favorite {
+    color: var(--mk-red) !important;
+}
+
+.app-btn-icon.is-favorite svg {
+    fill: var(--mk-red);
+}
+
+/* 2. Cuerpo desplazable */
+.app-modal-scrollable {
+    flex: 1 !important;
+    overflow-y: auto !important;
+    background: var(--mk-surface) !important;
+    padding: 14px 18px 20px !important;
+}
+
+.app-detail-head {
+    margin-bottom: 12px;
+}
+
+.app-product-fulltitle {
+    font-family: inherit !important;
+    font-size: 1.22rem !important;
+    font-weight: 700 !important;
+    color: var(--mk-text) !important;
+    line-height: 1.3 !important;
+    margin: 0 0 6px !important;
+    text-transform: none !important;
+}
+
+.app-brand-wrapper {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap;
+    gap: 8px !important;
+    margin: 0 !important;
+}
+
+.app-brand-logo {
+    height: 18px !important;
+    max-width: 85px !important;
+    object-fit: contain;
+    filter: none !important;
+}
+
+.app-brand-title {
+    font-size: 0.8rem !important;
+    font-weight: 600 !important;
+    color: var(--mk-text-sub) !important;
+}
+
+.app-product-subtitle {
+    font-size: 0.82rem !important;
+    color: var(--mk-text-muted) !important;
+    margin: 0 !important;
+}
+
+.brand-flag-badge {
+    font-size: 0.9rem;
+    line-height: 1;
+}
+
+/* 3. Foto enmarcada limpia con lupa discreta abajo-derecha */
+.app-hero-section {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 0 16px !important;
+    min-height: 0 !important;
+    border-radius: 0 !important;
+    position: relative;
+}
+
+.app-hero-img-box {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1 !important;
+    max-height: 350px !important;
+    background: #F8FAFC !important;
+    border: 1px solid var(--mk-border) !important;
+    border-radius: 10px !important;
+    padding: 0 !important;
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+}
+
+.app-hero-img-box .zoom-img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    filter: none !important;
+}
+
+.zoom-hint.zoom-icon-pill {
+    position: absolute !important;
+    right: 12px !important;
+    bottom: 12px !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    background: #FFFFFF !important;
+    border: 1px solid var(--mk-border) !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+    color: var(--mk-text-sub) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    pointer-events: none;
+}
+
+/* 4. Sheet interno: precio, stock, tabla 2 columnas y sobre esta marca */
+.app-modal-sheet {
+    background: transparent !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+}
+
+.app-price-block {
+    margin-bottom: 16px;
+}
+
+.app-price-line {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.app-hero-price {
+    font-family: inherit !important;
+    font-size: 1.75rem !important;
+    font-weight: 800 !important;
+    color: var(--mk-text) !important;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    background: transparent !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+}
+
+.app-price-ref-tag {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--mk-text-muted);
+}
+
+.app-stock-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--mk-green);
+}
+
+.app-stock-check {
+    flex-shrink: 0;
+    color: #16A34A;
+}
+
+.app-stock-count {
+    font-weight: 500;
+    color: var(--mk-text-muted);
+}
+
+/* Tabla de especificaciones 2 columnas (Exacta al Boceto C) */
+.app-specs-row {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    background: #FFFFFF !important;
+    border: 1px solid var(--mk-border) !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    margin: 0 0 18px !important;
+}
+
+.app-spec-col {
+    display: grid !important;
+    grid-template-columns: 40% 60% !important;
+    align-items: center !important;
+    text-align: left !important;
+    padding: 10px 14px !important;
+    border-bottom: 1px solid #F3F4F6 !important;
+    border-right: none !important;
+    background: #FFFFFF !important;
+    gap: 8px !important;
+}
+
+.app-spec-col:last-child {
+    border-bottom: none !important;
+}
+
+.app-spec-col .spec-label {
+    font-size: 0.84rem !important;
+    font-weight: 400 !important;
+    color: var(--mk-text-muted) !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+
+.app-spec-col .spec-val {
+    font-size: 0.86rem !important;
+    font-weight: 600 !important;
+    color: var(--mk-text) !important;
+    text-transform: none !important;
+}
+
+/* Sobre esta marca */
+.app-desc-box {
+    background: transparent !important;
+    border: none !important;
+    border-left: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.app-desc-box.hidden {
+    display: none !important;
+}
+
+.zoom-desc-header {
+    font-size: 0.95rem !important;
+    font-weight: 700 !important;
+    color: var(--mk-text) !important;
+    margin-bottom: 6px !important;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.zoom-desc-text {
+    font-size: 0.87rem !important;
+    line-height: 1.55 !important;
+    color: var(--mk-text-sub) !important;
+    margin: 0 !important;
+}
+
+/* 5. Footer pegajoso blanco */
+.app-modal-footer {
+    background: var(--mk-surface) !important;
+    border-top: 1px solid var(--mk-border) !important;
+    padding: 12px 18px 16px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    flex-shrink: 0;
+}
+
+.app-footer-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.footer-stock-left {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    font-size: 0.8rem !important;
+    color: var(--mk-text-muted) !important;
+}
+
+.footer-stock-left strong {
+    color: var(--mk-text) !important;
+}
+
+.footer-bcv {
+    font-size: 0.78rem !important;
+    color: var(--mk-text-muted) !important;
+}
+
+.cart-qty-row {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+}
+
+.cart-qty-label {
+    font-size: 0.82rem !important;
+    color: var(--mk-text-sub) !important;
+    font-weight: 500;
+}
+
+.cart-qty-control {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--mk-border-md) !important;
+    border-radius: 7px !important;
+    background: #FFFFFF !important;
+    overflow: hidden;
+}
+
+.cart-qty-btn {
+    width: 30px !important;
+    height: 30px !important;
+    background: #F9FAFB !important;
+    color: var(--mk-text) !important;
+    border: none !important;
+    font-size: 1rem !important;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cart-qty-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.cart-qty-num {
+    min-width: 28px;
+    text-align: center;
+    font-size: 0.88rem !important;
+    font-weight: 600 !important;
+    color: var(--mk-text) !important;
+}
+
+.app-footer-actions.app-footer-actions--dual {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+}
+
+.app-btn-apartar {
+    width: 100% !important;
+    height: 44px !important;
+    border-radius: 8px !important;
+    background: var(--mk-blue) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    font-family: inherit !important;
+    font-size: 0.92rem !important;
+    font-weight: 600 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px;
+    box-shadow: none !important;
+    transition: background 0.15s ease;
+}
+
+.app-btn-apartar:hover {
+    background: var(--mk-blue-hover) !important;
+}
+
+.app-btn-addcart {
+    width: 100% !important;
+    height: 40px !important;
+    border-radius: 8px !important;
+    background: #FFFFFF !important;
+    color: var(--mk-text) !important;
+    border: 1px solid var(--mk-border-md) !important;
+    font-family: inherit !important;
+    font-size: 0.86rem !important;
+    font-weight: 600 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: none !important;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.app-btn-addcart:hover {
+    background: #F9FAFB !important;
+    border-color: #9CA3AF !important;
+}
+
+.app-btn-addcart.flash-ok {
+    background: var(--mk-green-bg) !important;
+    color: var(--mk-green) !important;
+    border-color: #86EFAC !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   CART DRAWER (MODO CLARO SOBRIO)
+═══════════════════════════════════════════════════════════════════════ */
+.cart-drawer-backdrop {
+    background: rgba(15, 23, 42, 0.5) !important;
+}
+
+.cart-drawer-panel {
+    background: var(--mk-surface) !important;
+    color: var(--mk-text) !important;
+    border-left: 1px solid var(--mk-border) !important;
+    box-shadow: -8px 0 30px rgba(15, 23, 42, 0.15) !important;
+}
+
+.cart-drawer-header {
+    background: var(--mk-surface) !important;
+    border-bottom: 1px solid var(--mk-border) !important;
+}
+
+.cart-drawer-title {
+    color: var(--mk-text) !important;
+    font-weight: 700 !important;
+}
+
+.cart-drawer-close {
+    color: var(--mk-text-sub) !important;
+    background: transparent !important;
+}
+
+.cart-drawer-body {
+    background: var(--mk-bg) !important;
+}
+
+.cart-empty {
+    color: var(--mk-text-muted) !important;
+}
+
+.cart-item {
+    background: var(--mk-surface) !important;
+    border: 1px solid var(--mk-border) !important;
+    border-radius: 10px !important;
+}
+
+.cart-item-name {
+    color: var(--mk-text) !important;
+}
+
+.cart-item-size {
+    color: var(--mk-text-muted) !important;
+}
+
+.cart-item-price {
+    color: var(--mk-text) !important;
+    font-weight: 700 !important;
+}
+
+.cart-item-qty-btn {
+    background: #F3F4F6 !important;
+    color: var(--mk-text) !important;
+    border: 1px solid var(--mk-border-md) !important;
+}
+
+.cart-item-qty-num {
+    color: var(--mk-text) !important;
+}
+
+.cart-item-remove {
+    color: var(--mk-danger) !important;
+}
+
+.cart-drawer-footer {
+    background: var(--mk-surface) !important;
+    border-top: 1px solid var(--mk-border) !important;
+}
+
+.cart-total-label {
+    color: var(--mk-text-sub) !important;
+}
+
+.cart-total-value {
+    color: var(--mk-text) !important;
+    font-weight: 800 !important;
+}
+
+.cart-checkout-btn {
+    background: var(--mk-blue) !important;
+    color: #FFFFFF !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+}
+
+.cart-checkout-btn:hover {
+    background: var(--mk-blue-hover) !important;
+}
+
+.cart-clear-btn {
+    color: var(--mk-text-muted) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   RESPONSIVE: TABLET Y MÓVIL (100% FIEL AL BOCETO C)
+═══════════════════════════════════════════════════════════════════════ */
+@media (max-width: 1120px) {
+    .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --mk-nav-h: 108px;
+    }
+
+    body:not(.app-wizard-mode) {
+        padding-top: var(--mk-nav-h) !important;
+        padding-bottom: 72px !important;
+    }
+
+    /* Cabecera Navy 2 filas: Logo centrado arriba + Buscador blanco abajo */
+    .navbar {
+        height: auto !important;
+        min-height: var(--mk-nav-h) !important;
+        padding: 12px 14px 12px !important;
+    }
+
+    .navbar-inner {
+        padding: 0 !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+    }
+
+    .navbar .brand-css-logo {
+        justify-content: center !important;
+        align-self: center !important;
+        gap: 8px !important;
+    }
+
+    .navbar .brand-tire-icon {
+        width: 26px !important;
+        height: 30px !important;
+    }
+
+    .navbar .brand-wordmark {
+        padding-top: 2px;
+    }
+
+    .navbar .brand-title-main {
+        font-size: 1.16rem;
+    }
+
+    .navbar .brand-title-com {
+        font-size: 0.78rem;
+    }
+
+    .navbar .search-wrap {
+        max-width: 100% !important;
+        width: 100%;
+    }
+
+    .navbar .search-input {
+        height: 40px !important;
+        font-size: 0.9rem !important;
+        border-radius: 8px !important;
+    }
+
+    .navbar-actions,
+    .topbar,
+    .sidebar {
+        display: none !important;
+    }
+
+    /* Layout móvil full-width */
+    .layout {
+        display: block !important;
+        padding: 0 0 24px !important;
+        max-width: 100% !important;
+    }
+
+    /* Barra de navegación y filtros móvil: Pestañas + Segmentado Premium (sin píldoras) */
+    .mobile-filter-bar {
+        display: block !important;
+        position: sticky;
+        top: var(--mk-nav-h);
+        z-index: 90;
+        background: var(--mk-surface) !important;
+        border-bottom: none !important;
+        padding: 0 !important;
+        margin-bottom: 10px !important;
+    }
+
+    .mfb-row {
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .mfb-row.hidden {
+        display: none !important;
+    }
+
+    /* Fila 1: Pestañas editoriales con subrayado activo */
+    .mfb-tabs-row {
+        background: #FFFFFF !important;
+        border-bottom: 1px solid var(--mk-border) !important;
+    }
+
+    .mfb-scroll {
+        display: flex !important;
+        align-items: center !important;
+        overflow-x: auto !important;
+        scrollbar-width: none;
+    }
+
+    .mfb-scroll::-webkit-scrollbar {
+        display: none;
+    }
+
+    .mfb-tabs-scroll {
+        gap: 2px !important;
+        padding: 0 10px !important;
+    }
+
+    .mfb-chip.mfb-tab {
+        display: inline-flex !important;
+        align-items: center !important;
+        padding: 11px 12px 9px !important;
+        border: none !important;
+        border-bottom: 2.5px solid transparent !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        color: var(--mk-text-muted) !important;
+        font-family: inherit !important;
+        font-size: 0.84rem !important;
+        font-weight: 500 !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+        cursor: pointer;
+        box-shadow: none !important;
+        margin-bottom: -1px;
+        transition: color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .mfb-chip.mfb-tab.active {
+        background: transparent !important;
+        color: var(--mk-navy) !important;
+        font-weight: 700 !important;
+        border-bottom-color: var(--mk-navy) !important;
+    }
+
+    /* Fila 2 y 3: Toolbar técnica — botón Tu Carro + Control Segmentado */
+    .mfb-toolbar-row {
+        background: #F8FAFC !important;
+        border-bottom: 1px solid var(--mk-border) !important;
+        padding: 7px 12px !important;
+    }
+
+    .mfb-toolbar-inner {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .mfb-vehicle-trigger {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        height: 32px;
+        padding: 0 10px;
+        background: #FFFFFF;
+        border: 1px solid #CBD5E1;
+        border-radius: 6px;
+        color: var(--mk-text);
+        font-family: inherit;
+        font-size: 0.78rem;
+        font-weight: 600;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        box-shadow: 0 1px 1px rgba(15, 23, 42, 0.04);
+    }
+
+    .mfb-vehicle-trigger svg:first-child {
+        color: var(--mk-navy);
+    }
+
+    .mfb-vehicle-trigger .mfb-chevron {
+        color: var(--mk-text-muted);
+    }
+
+    .mfb-vdivider {
+        width: 1px;
+        height: 18px;
+        background: #CBD5E1;
+        flex-shrink: 0;
+    }
+
+    .mfb-label {
+        font-size: 0.67rem !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.06em !important;
+        color: #64748B !important;
+        text-transform: uppercase;
+        flex-shrink: 0;
+    }
+
+    .mfb-segment-scroll {
+        flex: 1;
+        min-width: 0;
+        padding: 0 !important;
+    }
+
+    .mfb-segment-track {
+        display: inline-flex;
+        align-items: center;
+        background: #E8ECF2;
+        border-radius: 6px;
+        padding: 2px;
+        gap: 2px;
+    }
+
+    .mfb-chip.mfb-seg {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        height: 28px !important;
+        padding: 0 10px !important;
+        border: none !important;
+        border-radius: 4px !important;
+        background: transparent !important;
+        color: #475569 !important;
+        font-family: inherit !important;
+        font-size: 0.78rem !important;
+        font-weight: 600 !important;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+        cursor: pointer;
+        box-shadow: none !important;
+        transition: background 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .mfb-chip.mfb-seg.active {
+        background: #FFFFFF !important;
+        color: var(--mk-navy) !important;
+        font-weight: 700 !important;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12) !important;
+    }
+
+    /* Catálogo móvil en grilla 2 columnas estilo Mercado Libre */
+    .content {
+        padding: 0 10px !important;
+    }
+
+    .content-header {
+        margin-bottom: 8px !important;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+    }
+
+    .product-card {
+        padding: 0 !important;
+        gap: 0 !important;
+        border-radius: 8px !important;
+    }
+
+    .card-img-wrap {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        aspect-ratio: 1 / 1 !important;
+    }
+
+    .card-body {
+        padding: 9px 10px 11px !important;
+        gap: 4px !important;
+    }
+
+    .ml-title {
+        font-size: 0.8rem;
+    }
+
+    .ml-price-sym {
+        font-size: 1.12rem;
+    }
+
+    .ml-price-int {
+        font-size: 1.24rem;
+    }
+
+    .ml-price-cents {
+        font-size: 0.68rem;
+    }
+
+    .ml-benefit {
+        font-size: 0.74rem;
+    }
+
+    /* Modal pantalla completa en móvil (Exacto al teléfono derecho del Boceto C) */
+    .zoom-modal-content.app-modal-view {
+        max-width: 100% !important;
+        width: 100% !important;
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        border-radius: 0 !important;
+        border: none !important;
+    }
+
+    /* Barra inferior móvil blanca (Exacta al Boceto C) */
+    .mobile-bottom-nav {
+        display: flex !important;
+        position: fixed !important;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 60px !important;
+        background: var(--mk-surface) !important;
+        border-top: 1px solid var(--mk-border) !important;
+        box-shadow: 0 -2px 8px rgba(15, 23, 42, 0.05) !important;
+        z-index: 120;
+        padding: 0 4px !important;
+    }
+
+    .mob-nav-item {
+        flex: 1;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 3px !important;
+        color: var(--mk-text-muted) !important;
+        font-size: 0.7rem !important;
+        font-weight: 500 !important;
+        text-decoration: none;
+    }
+
+    .mob-nav-item svg {
+        width: 21px !important;
+        height: 21px !important;
+        color: inherit !important;
+    }
+
+    .mob-nav-item.active,
+    .mob-nav-item:active {
+        color: var(--mk-blue) !important;
+    }
+
+    .cart-nav-badge {
+        background: var(--mk-blue) !important;
+        color: #FFFFFF !important;
+        border: 2px solid #FFFFFF !important;
+    }
+}
+
+/* ── Garantizar ocultamiento limpio al abrir el selector de vehículo ── */
+body.app-wizard-mode .navbar,
+body.app-wizard-mode .topbar,
+body.app-wizard-mode .layout,
+body.app-wizard-mode .mobile-bottom-nav {
+    display: none !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   REDISEÑO DEL ASISTENTE / SELECTOR DE VEHÍCULO (MISMO ESTILO SOBRIO)
+═══════════════════════════════════════════════════════════════════════ */
+body.app-wizard-mode,
+html:has(body.app-wizard-mode) {
+    background: var(--mk-bg) !important;
+    color: var(--mk-text) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    min-height: 100dvh;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+body.app-wizard-mode .wizard-section {
+    background: var(--mk-bg) !important;
+    min-height: 100dvh !important;
+    height: auto !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    overflow: visible !important;
+}
+
+/* ── 1. Cabecera Navy Sobria del Asistente (sin foto oscura ni overlay IA) ── */
+body.app-wizard-mode .wizard-hero-bg {
+    background: var(--mk-navy) !important;
+    background-image: none !important;
+    min-height: auto !important;
+    padding: 16px 14px 14px !important;
+    border-bottom: none !important;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.14) !important;
+    justify-content: center !important;
+}
+
+.wizard-hero-overlay {
+    display: none !important;
+}
+
+.wizard-hero-top {
+    padding: 0 0 12px !important;
+}
+
+.wizard-hero-top .brand-css-logo.wizard-logo-center {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+    margin: 0 !important;
+}
+
+.wizard-hero-top .brand-tire-icon {
+    width: 28px !important;
+    height: 32px !important;
+}
+
+.wizard-hero-top .brand-title-main {
+    font-size: 1.24rem !important;
+}
+
+.wizard-hero-top .brand-title-com {
+    font-size: 0.82rem !important;
+}
+
+/* Buscador blanco rectangular limpio (sin forma de píldora 999px) */
+.hero-search-area {
+    padding: 0 !important;
+    max-width: 560px !important;
+    gap: 10px !important;
+}
+
+.hero-search-pill {
+    height: 44px !important;
+    border-radius: 8px !important;
+    background: #FFFFFF !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    padding: 0 5px 0 12px !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14) !important;
+    transform: none !important;
+}
+
+.hero-search-pill:hover {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18) !important;
+    transform: none !important;
+}
+
+.hero-search-icon {
+    color: var(--mk-text-muted) !important;
+    width: 17px !important;
+    height: 17px !important;
+}
+
+.hero-search-placeholder {
+    color: #9CA3AF !important;
+    font-size: 0.88rem !important;
+    font-weight: 400 !important;
+}
+
+.hero-search-cta {
+    background: var(--mk-blue) !important;
+    color: #FFFFFF !important;
+    border-radius: 6px !important;
+    padding: 7px 14px !important;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+}
+
+/* Control segmentado limpio (Por Vehículo | Por Medida | Ver Todo — sin píldoras) */
+.hero-search-tabs {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 3px !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    padding: 3px !important;
+    border-radius: 7px !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.hero-tab {
+    border-radius: 5px !important;
+    border: none !important;
+    background: transparent !important;
+    color: rgba(255, 255, 255, 0.86) !important;
+    padding: 7px 6px !important;
+    font-size: 0.78rem !important;
+    font-weight: 500 !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+
+.hero-tab:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #FFFFFF !important;
+}
+
+.hero-tab.active {
+    background: #FFFFFF !important;
+    color: var(--mk-navy) !important;
+    font-weight: 700 !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.16) !important;
+}
+
+.hero-tab svg {
+    width: 14px !important;
+    height: 14px !important;
+    flex-shrink: 0;
+}
+
+/* ── 2. Barra de Ubicación y Cita (Blanca Limpia) ── */
+.trust-bar {
+    background: #FFFFFF !important;
+    border-bottom: 1px solid var(--mk-border) !important;
+    border-top: none !important;
+    padding: 0 !important;
+}
+
+.trust-bar-scroll {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 8px 14px !important;
+}
+
+.trust-badge {
+    color: var(--mk-text-sub) !important;
+    font-size: 0.78rem !important;
+    font-weight: 500 !important;
+}
+
+.trust-badge svg {
+    color: var(--mk-navy) !important;
+}
+
+.trust-badge-location.is-located {
+    color: var(--mk-green) !important;
+}
+
+.trust-badge-location.is-error {
+    color: var(--mk-danger) !important;
+}
+
+.trust-divider {
+    background: var(--mk-border) !important;
+}
+
+/* ── 3. Contenedor Principal del Wizard ── */
+body.app-wizard-mode .wizard-container {
+    width: 100% !important;
+    max-width: 620px !important;
+    margin: 0 auto !important;
+    padding: 14px 12px 36px !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    flex: 1;
+}
+
+/* ── 4. Paneles del Wizard (Tarjetas Blancas Sobrias) ── */
+#wizard-step-1,
+#wizard-step-2,
+#wizard-step-3 {
+    background: var(--mk-surface) !important;
+    border: 1px solid var(--mk-border) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+    color: var(--mk-text) !important;
+    padding: 16px !important;
+    background-image: none !important;
+}
+
+/* ── Paso 1: Marcas Populares + Categorías ── */
+.pop-brands-label,
+.sheet-section-label {
+    color: #64748B !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    margin-bottom: 10px !important;
+}
+
+.popular-brands-row,
+.sheet-popular-brands {
+    display: flex !important;
+    gap: 8px !important;
+    overflow-x: auto !important;
+    padding: 2px 2px 6px !important;
+    scrollbar-width: none;
+}
+
+.popular-brands-row::-webkit-scrollbar,
+.sheet-popular-brands::-webkit-scrollbar {
+    display: none;
+}
+
+/* Tarjetas cuadradas limpias de marcas de vehículo (sin círculos neón) */
+.brand-circle-btn,
+.sheet-brand-circle {
+    min-width: 74px !important;
+    width: 74px !important;
+    padding: 10px 6px 8px !important;
+    border-radius: 9px !important;
+    background: #F8FAFC !important;
+    border: 1px solid #E2E8F0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.brand-circle-btn:hover,
+.sheet-brand-circle:hover {
+    border-color: #94A3B8 !important;
+    background: #F1F5F9 !important;
+}
+
+.brand-circle-btn.active,
+.sheet-brand-circle.active {
+    background: var(--mk-navy) !important;
+    border-color: var(--mk-navy) !important;
+    box-shadow: 0 2px 6px rgba(27, 42, 74, 0.2) !important;
+}
+
+.brand-circle-img,
+.sbc-img-wrap,
+.brand-circle-btn:hover .brand-circle-img,
+.sheet-brand-circle:hover .sbc-img-wrap,
+.brand-circle-btn.active .brand-circle-img,
+.sheet-brand-circle.active .sbc-img-wrap {
+    width: 52px !important;
+    height: 32px !important;
+    border-radius: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    overflow: visible !important;
+}
+
+/* Los SVGs de marcas de carros son blancos: los volvemos grafito nítido sobre claro y blancos sobre navy activo */
+.brand-circle-img img,
+.sbc-img-wrap img {
+    width: 48px !important;
+    height: 28px !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    padding: 0 !important;
+    object-fit: contain !important;
+    filter: brightness(0) opacity(0.84) !important;
+}
+
+.brand-circle-btn.active .brand-circle-img img,
+.sheet-brand-circle.active .sbc-img-wrap img {
+    filter: brightness(0) invert(1) !important;
+    opacity: 1 !important;
+}
+
+.brand-circle-name,
+.sheet-brand-circle > span {
+    font-size: 0.72rem !important;
+    font-weight: 600 !important;
+    color: var(--mk-text) !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    line-height: 1.1;
+}
+
+.brand-circle-btn.active .brand-circle-name,
+.sheet-brand-circle.active > span {
+    color: #FFFFFF !important;
+}
+
+.brand-circle-initial,
+.sbc-initial {
+    color: var(--mk-navy) !important;
+    font-weight: 700 !important;
+}
+
+.brand-circle-btn.active .brand-circle-initial,
+.sheet-brand-circle.active .sbc-initial {
+    color: #FFFFFF !important;
+}
+
+.wizard-divider-line {
+    background: var(--mk-border) !important;
+}
+
+.wizard-divider-text {
+    color: var(--mk-text-muted) !important;
+    font-size: 0.78rem !important;
+}
+
+/* Grid de categorías en Paso 1 */
+.cat-card {
+    background: #FFFFFF !important;
+    border: 1px solid var(--mk-border) !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+    color: var(--mk-text) !important;
+}
+
+.cat-card:hover {
+    border-color: #CBD5E1 !important;
+    background: #F8FAFC !important;
+}
+
+.cat-card.active {
+    background: var(--mk-blue-soft) !important;
+    border-color: var(--mk-blue) !important;
+    box-shadow: none !important;
+}
+
+.cat-card-title {
+    color: var(--mk-text) !important;
+    font-weight: 600 !important;
+}
+
+.cat-card-badge {
+    background: var(--mk-blue) !important;
+    color: #FFFFFF !important;
+}
+
+.btn-wizard-action {
+    background: var(--mk-blue) !important;
+    color: #FFFFFF !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    font-weight: 600 !important;
+}
+
+.btn-wizard-action:hover {
+    background: var(--mk-blue-hover) !important;
+}
+
+.btn-skip-wizard {
+    color: var(--mk-text-muted) !important;
+    font-weight: 500 !important;
+}
+
+.btn-skip-wizard:hover {
+    color: var(--mk-navy) !important;
+}
+
+/* ── Paso 2: Tu Vehículo (Tarjeta Blanca Sobria — reemplaza el bloque azul chillón) ── */
+.vehicle-sheet-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 0 0 12px !important;
+    margin-bottom: 14px !important;
+    border-bottom: 1px solid var(--mk-border) !important;
+    background: transparent !important;
+}
+
+.btn-panel-back {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 6px 10px 6px 6px !important;
+    border-radius: 7px !important;
+    background: #F8FAFC !important;
+    border: 1px solid #E2E8F0 !important;
+    color: var(--mk-text) !important;
+    font-size: 0.86rem !important;
+    font-weight: 700 !important;
+    box-shadow: none !important;
+    cursor: pointer;
+}
+
+.btn-panel-back:hover {
+    background: #F1F5F9 !important;
+    border-color: #CBD5E1 !important;
+}
+
+.btn-sheet-clear {
+    background: transparent !important;
+    border: none !important;
+    color: var(--mk-text-muted) !important;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    padding: 6px 8px !important;
+    cursor: pointer;
+}
+
+.btn-sheet-clear:hover {
+    color: var(--mk-text) !important;
+}
+
+.sheet-popular-section {
+    padding: 0 0 14px !important;
+    margin-bottom: 14px !important;
+    border-bottom: 1px solid var(--mk-border) !important;
+}
+
+/* Contenedor dinámico de modelos al seleccionar una marca */
+.sheet-models-section {
+    background: #F8FAFC !important;
+    border: 1px solid var(--mk-border) !important;
+    border-radius: 9px !important;
+    padding: 12px !important;
+    margin: 0 0 14px !important;
+}
+
+.sheet-models-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+}
+
+.sheet-model-chip {
+    background: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 7px !important;
+    padding: 9px 11px !important;
+    color: var(--mk-text) !important;
+    font-size: 0.84rem !important;
+    font-weight: 600 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    box-shadow: none !important;
+    cursor: pointer;
+    transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.sheet-model-chip:hover {
+    border-color: var(--mk-navy) !important;
+    background: #F8FAFC !important;
+}
+
+.sheet-model-chip .smc-arrow {
+    color: var(--mk-text-muted) !important;
+}
+
+/* Selectores de Marca / Modelo */
+.vehicle-finder-card {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+}
+
+.vehicle-selects-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+}
+
+.v-field label {
+    color: var(--mk-text-sub) !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    margin-bottom: 5px !important;
+    display: block;
+}
+
+.v-select {
+    width: 100% !important;
+    height: 42px !important;
+    background-color: #FFFFFF !important;
+    color: var(--mk-text) !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 8px !important;
+    padding: 0 34px 0 12px !important;
+    font-family: inherit !important;
+    font-size: 0.9rem !important;
+    font-weight: 500 !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+    appearance: auto !important;
+}
+
+.v-select:focus {
+    outline: none !important;
+    border-color: var(--mk-blue) !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16) !important;
+}
+
+.v-select:disabled {
+    background-color: #F3F4F6 !important;
+    color: #9CA3AF !important;
+    border-color: #E5E7EB !important;
+    opacity: 1 !important;
+}
+
+.v-select option {
+    background: #FFFFFF !important;
+    color: var(--mk-text) !important;
+}
+
+.manual-fallback-row {
+    margin-top: 14px !important;
+    padding-top: 12px !important;
+    border-top: 1px solid var(--mk-border) !important;
+    color: var(--mk-text-muted) !important;
+    font-size: 0.82rem !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.manual-fallback-row .link-btn {
+    color: var(--mk-blue) !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+}
+
+.manual-fallback-row .link-btn:hover {
+    text-decoration: underline !important;
+}
+
+/* Cajón manual de Rines (cuadros sobrios, sin píldoras) */
+.manual-drawer {
+    background: #F8FAFC !important;
+    border: 1px solid var(--mk-border) !important;
+    border-radius: 9px !important;
+    padding: 12px !important;
+    margin-top: 12px !important;
+}
+
+.drawer-hint {
+    color: var(--mk-text-sub) !important;
+    font-size: 0.8rem !important;
+    margin-bottom: 10px !important;
+}
+
+.manual-rim-chips .rim-chip {
+    background: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 6px !important;
+    color: var(--mk-text) !important;
+    font-weight: 600 !important;
+    font-variant-numeric: tabular-nums;
+}
+
+.manual-rim-chips .rim-chip.active,
+.manual-rim-chips .rim-chip:hover {
+    background: var(--mk-navy) !important;
+    border-color: var(--mk-navy) !important;
+    color: #FFFFFF !important;
+}
+
+/* ── Paso 3: Medidas Recomendadas (Tarjetas Blancas Limpias) ── */
+#wizard-step-3 .panel-head {
+    margin-bottom: 14px !important;
+    padding-bottom: 12px !important;
+    border-bottom: 1px solid var(--mk-border);
+}
+
+.panel-step-tag {
+    background: #F1F5F9 !important;
+    color: var(--mk-text-muted) !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 6px !important;
+    font-size: 0.74rem !important;
+    font-weight: 600 !important;
+}
+
+.panel-question {
+    color: var(--mk-text) !important;
+    font-family: inherit !important;
+    font-size: 1.15rem !important;
+    font-weight: 700 !important;
+}
+
+.panel-desc {
+    color: var(--mk-text-muted) !important;
+    font-size: 0.84rem !important;
+}
+
+.rec-size-card {
+    background: #F8FAFC !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 10px !important;
+    padding: 14px !important;
+    box-shadow: none !important;
+    color: var(--mk-text) !important;
+    transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.rec-size-card:hover {
+    background: #FFFFFF !important;
+    border-color: var(--mk-blue) !important;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1) !important;
+    transform: none !important;
+}
+
+.rec-badge-tag {
+    background: var(--mk-green-bg) !important;
+    color: var(--mk-green) !important;
+    border: none !important;
+    border-radius: 5px !important;
+    font-size: 0.72rem !important;
+    font-weight: 600 !important;
+}
+
+.rec-size-measure {
+    color: var(--mk-text) !important;
+    font-family: inherit !important;
+    font-weight: 800 !important;
+}
+
+.rec-size-action {
+    color: var(--mk-blue) !important;
+    font-weight: 600 !important;
+}
+
+/* ── Stepper & Tiendas Aliadas (Sobrio) ── */
+.wizard-stepper {
+    background: transparent !important;
+    margin: 16px 0 12px !important;
+    padding: 6px 8px !important;
+}
+
+.stepper-num {
+    background: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    color: var(--mk-text-muted) !important;
+}
+
+.stepper-item.active .stepper-num,
+.stepper-item.completed .stepper-num {
+    background: var(--mk-navy) !important;
+    border-color: var(--mk-navy) !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+}
+
+.stepper-label {
+    color: var(--mk-text-muted) !important;
+    font-weight: 500 !important;
+}
+
+.stepper-item.active .stepper-label {
+    color: var(--mk-navy) !important;
+    font-weight: 700 !important;
+}
+
+.stepper-divider {
+    background: #CBD5E1 !important;
+}
+
+.stepper-divider.completed {
+    background: var(--mk-navy) !important;
+}
+
+.wizard-partners {
+    margin-top: 8px !important;
+    padding-top: 12px !important;
+    border-top: 1px solid var(--mk-border) !important;
+}
+
+.wizard-partners-label {
+    color: var(--mk-text-muted) !important;
+}
+
+.wizard-partner-chip {
+    background: #FFFFFF !important;
+    border: 1px solid var(--mk-border) !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   PROPUESTA 2: BARRA DE UBICACIÓN, TARJETAS GANCHO CASHEA Y DESTACADOS
+═══════════════════════════════════════════════════════════════════════ */
+body.app-wizard-mode .home-location-bar,
+body.app-wizard-mode .home-spotlight {
+    display: none !important;
+}
+
+/* ── 1. Barra blanca de ubicación / tiendas aliadas ── */
+.home-location-bar {
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--mk-border);
+    width: 100%;
+}
+
+.home-location-btn {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 9px 20px;
+    background: transparent;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    color: var(--mk-text-sub);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.home-location-btn:hover {
+    color: var(--mk-text);
+}
+
+.home-location-btn .hlb-pin {
+    color: var(--mk-navy);
+    flex-shrink: 0;
+}
+
+.home-location-btn .hlb-chevron {
+    color: var(--mk-text-muted);
+    flex-shrink: 0;
+}
+
+.home-location-btn.is-located {
+    color: var(--mk-green);
+    font-weight: 600;
+}
+
+.home-location-btn.is-located .hlb-pin {
+    color: var(--mk-green);
+}
+
+/* ── 2. Carrusel / Grilla de Tarjetas Gancho Estilo Cashea ── */
+.home-spotlight {
+    width: 100%;
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--mk-border);
+    padding: 18px 0 18px;
+}
+
+.home-spotlight.is-filtered {
+    display: none !important;
+}
+
+.spotlight-track {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.spotlight-card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 9 / 10;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.spotlight-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+}
+
+.spotlight-card--navy {
+    background: #14223B;
+}
+
+.spotlight-card--light {
+    background: #F4F5F7;
+    border: 1px solid #E5E7EB;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.spotlight-card--slate {
+    background: #1E293B;
+}
+
+.spotlight-card--crimson {
+    background: #8E162B;
+}
+
+.spotlight-card--cashea {
+    background: #FEF538;
+    border: 1px solid #EFE42A;
+}
+
+.spotlight-card--cashea .spotlight-title {
+    color: #111111;
+}
+
+.spotlight-card--cashea .spotlight-sub {
+    color: #262626;
+    font-weight: 500;
+}
+
+.spotlight-foot--cashea {
+    flex-direction: column;
+    gap: 5px;
+}
+
+.spotlight-logo--cashea {
+    height: 30px;
+    width: auto;
+}
+
+.cashea-promo-note {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #1F1F1F;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+}
+
+.spotlight-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    pointer-events: none;
+}
+
+.spotlight-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    padding: 20px 18px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+}
+
+.spotlight-head {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.spotlight-title {
+    font-family: inherit;
+    font-size: 1.24rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+    margin: 0 0 6px;
+    max-width: 18ch;
+}
+
+.spotlight-sub {
+    font-size: 0.77rem;
+    font-weight: 400;
+    line-height: 1.35;
+    color: rgba(255, 255, 255, 0.86);
+    margin: 0;
+    max-width: 28ch;
+}
+
+.spotlight-card--light .spotlight-title {
+    color: #111827;
+}
+
+.spotlight-card--light .spotlight-sub {
+    color: #4B5563;
+}
+
+.spotlight-foot {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+}
+
+.spotlight-foot--duo {
+    gap: 12px;
+}
+
+.spotlight-foot--trio {
+    gap: 12px;
+    flex-wrap: nowrap;
+}
+
+.spotlight-logo-sep {
+    width: 1px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.spotlight-logo-sep--dark {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.spotlight-logo-sep--light {
+    background: rgba(15, 23, 42, 0.16);
+}
+
+.spotlight-logo {
+    display: block;
+    width: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.spotlight-logo--lamo {
+    height: 30px;
+    max-width: 138px;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+}
+
+.spotlight-logo--libertador {
+    height: 34px;
+    max-width: 148px;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.12));
+}
+
+.spotlight-logo--moura {
+    height: 30px;
+    max-width: 78px;
+}
+
+.spotlight-logo--zega {
+    height: 32px;
+    max-width: 112px;
+    border-radius: 6px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
+}
+
+.spotlight-logo--bfg {
+    height: 20px;
+    max-width: 118px;
+}
+
+.spotlight-logo--mickey {
+    height: 32px;
+    max-width: 118px;
+}
+
+/* Indicadores (ocultos en escritorio, visibles en móvil) */
+.spotlight-dots {
+    display: none;
+}
+
+/* ── 3. Vitrina "Más buscados hoy · Ver todo" ── */
+.home-featured-section {
+    margin-bottom: 18px;
+}
+
+.home-featured-section.is-filtered {
+    display: none !important;
+}
+
+.hfs-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding: 0 2px;
+}
+
+.hfs-title {
+    font-family: inherit;
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: var(--mk-text);
+    letter-spacing: -0.015em;
+    margin: 0;
+}
+
+.hfs-link {
+    background: transparent;
+    border: none;
+    color: var(--mk-text);
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    padding: 2px 0;
+}
+
+.hfs-link:hover {
+    color: var(--mk-blue);
+}
+
+.hfs-track {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 2px 2px 6px;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+}
+
+.hfs-track::-webkit-scrollbar {
+    display: none;
+}
+
+.hfs-card {
+    flex: 0 0 248px;
+    background: #FFFFFF;
+    border: 1px solid var(--mk-border);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    align-items: stretch;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    scroll-snap-align: start;
+    transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.hfs-card:hover {
+    border-color: #CBD5E1;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.07);
+}
+
+.hfs-img-wrap {
+    width: 88px;
+    min-height: 92px;
+    flex-shrink: 0;
+    background: #F8FAFC;
+    border-right: 1px solid #F1F5F9;
+    position: relative;
+    overflow: hidden;
+}
+
+.hfs-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.hfs-body {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 11px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+}
+
+.hfs-brand {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--mk-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.hfs-measure {
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--mk-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.hfs-price {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--mk-text);
+    letter-spacing: -0.02em;
+    margin-top: 2px;
+    line-height: 1.15;
+}
+
+.hfs-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--mk-green);
+    margin-top: 2px;
+}
+
+.hfs-stock-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #16A34A;
+    flex-shrink: 0;
+}
+
+.catalog-heading {
+    font-family: inherit;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--mk-text);
+    margin: 0;
+}
+
+/* ── Responsive: Carrusel Cashea Móvil (EXACTO A PROPUESTA 2) ── */
+@media (max-width: 1120px) {
+    .spotlight-track {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .home-location-btn {
+        padding: 9px 14px;
+        font-size: 0.8rem;
+    }
+
+    .home-spotlight {
+        padding: 14px 0 10px;
+        border-bottom: 1px solid #F1F5F9;
+    }
+
+    .spotlight-track {
+        display: flex !important;
+        gap: 12px !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory !important;
+        padding: 0 8vw !important;
+        max-width: 100% !important;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .spotlight-track::-webkit-scrollbar {
+        display: none;
+    }
+
+    .spotlight-card {
+        flex: 0 0 84vw !important;
+        max-width: 328px !important;
+        aspect-ratio: 9 / 10 !important;
+        scroll-snap-align: center !important;
+        border-radius: 16px !important;
+        transform: none !important;
+    }
+
+    .spotlight-content {
+        padding: 18px 16px 14px;
+    }
+
+    .spotlight-title {
+        font-size: 1.28rem;
+    }
+
+    .spotlight-sub {
+        font-size: 0.78rem;
+    }
+
+    .spotlight-dots {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 10px;
+    }
+
+    .sdot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: #CBD5E1;
+        transition: width 0.2s ease, background 0.2s ease;
+        cursor: pointer;
+    }
+
+    .sdot.active {
+        width: 18px;
+        background: var(--mk-navy);
+    }
+
+    .home-featured-section {
+        margin: 4px 0 16px;
+    }
+
+    .hfs-card {
+        flex: 0 0 236px;
+    }
+}

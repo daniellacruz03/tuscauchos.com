@@ -1174,7 +1174,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Sync rim chips
         if (mfbRimRow) {
-            mfbRimRow.querySelectorAll('.mfb-chip').forEach(chip => {
+            mfbRimRow.querySelectorAll('.mfb-chip[data-filter="rim"]').forEach(chip => {
                 chip.classList.toggle('active', chip.dataset.value === (state.rim || ''));
             });
         }
@@ -1193,7 +1193,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Chip click handler
-    document.querySelectorAll('.mfb-chip').forEach(chip => {
+    document.querySelectorAll('.mfb-chip[data-filter]').forEach(chip => {
         chip.addEventListener('click', () => {
             const filter = chip.dataset.filter;
             const value = chip.dataset.value;
@@ -1256,9 +1256,28 @@ document.addEventListener('DOMContentLoaded', () => {
         // Update count
         resultCount.textContent = `${items.length} ${items.length === 1 ? 'producto' : 'productos'}`;
 
-        // Show/hide reset btn
-        const hasFilter = state.category || state.rim || state.terrain || state.search || state.vehicleMeasure;
+        // Show/hide reset btn & Home Spotlight / Featured Strip
+        const hasFilter = Boolean(state.category || state.rim || state.terrain || state.search || state.vehicleMeasure);
         resetBtn.style.display = hasFilter ? 'block' : 'none';
+
+        const homeSpotlight = document.getElementById('home-spotlight');
+        const homeFeatured = document.getElementById('home-featured-section');
+        const catalogHeading = document.getElementById('catalog-heading');
+        if (homeSpotlight) homeSpotlight.classList.toggle('is-filtered', hasFilter);
+        if (homeFeatured) homeFeatured.classList.toggle('is-filtered', hasFilter);
+        if (catalogHeading) {
+            if (state.search) {
+                catalogHeading.textContent = `Resultados para "${state.search}"`;
+            } else if (state.vehicleMeasure) {
+                catalogHeading.textContent = `Cauchos compatibles`;
+            } else if (state.category) {
+                catalogHeading.textContent = state.rim ? `${state.category} • Rin ${state.rim}"` : state.category;
+            } else if (state.rim) {
+                catalogHeading.textContent = `Rin ${state.rim}"`;
+            } else {
+                catalogHeading.textContent = 'Catálogo disponible';
+            }
+        }
 
         if (items.length === 0) {
             catalogEl.style.display = 'none';
@@ -1327,8 +1346,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
 
-            const stockClass = item.qty === 0 ? 'no-stock' : item.qty <= 3 ? 'low-stock' : 'in-stock';
-            const stockLabel = item.qty === 0 ? 'AGOTADO' : item.qty <= 3 ? `ÚLTIMAS ${item.qty} UDS` : `DISPONIBLE: ${item.qty} UDS`;
+            const stockClass = item.qty === 0 ? 'no-stock' : item.qty < 4 ? 'low-stock' : 'in-stock';
+            const stockLabel = item.qty === 0 ? 'Agotado' : item.qty === 1 ? '¡Última!' : item.qty < 4 ? `Quedan ${item.qty} uds` : 'Disponible';
+            const showLowStock = item.qty > 0 && item.qty < 4;
 
             let sizeDisplay = '';
             let msgText = '';
@@ -1337,16 +1357,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const brandDesc = showDesc ? getBrandDescription(item) : null;
 
             if (isTire) {
-                // Mostrar la medida exactamente como viene del Excel
                 sizeDisplay = item.rawCol0 || (item.profile > 0
-                    ? `${item.width}/${item.profile} R${item.rim}`
-                    : `${item.width}/R${item.rim}`);
+                    ? `${item.width}/${item.profile}R${item.rim}`
+                    : `${item.width}R${item.rim}`);
                 msgText = `el caucho ${item.brand} ${item.model} medida ${sizeDisplay}`;
             } else if (item.category === 'Rines') {
                 sizeDisplay = item.rim ? `Rin ${item.rim}"` : item.model;
                 msgText = `el rin ${item.brand} ${item.model}`;
             } else if (item.category === 'Forros') {
-                // Mostrar el nombre del vehículo como título principal
                 const vehicleName = [item.brand, item.model].filter(Boolean).join(' — ');
                 sizeDisplay = vehicleName || 'Juego de Forros';
                 msgText = `los forros de asiento para ${vehicleName || item.brand}`;
@@ -1359,58 +1377,77 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             const bcvPriceText = `$${item.price.toFixed(2)}`;
-            const hasDivisa = false; // Solo mostramos precios BCV
+            const [priceWhole, priceCents] = item.price.toFixed(2).split('.');
+            const mlPriceHtml = `<span class="ml-price-sym">$</span><span class="ml-price-int">${priceWhole}</span>${priceCents !== '00' ? `<sup class="ml-price-cents">${priceCents}</sup>` : ''}`;
+            const hasDivisa = false;
             const divisaPriceText = '';
 
             const priceMsg = bcvPriceText;
-            const wa = encodeURIComponent(`Hola LAMO C.A., quiero agendar una cita para ${msgText} — Ref. BCV: ${priceMsg}.`);
-            const tclass = item.terrain === 'AT' ? 'at' : item.terrain === 'MT' ? 'mt' : '';
+            const wa = encodeURIComponent(`Hola TusCauchos.com, quiero hacer cita para ${msgText} — Ref. BCV: ${priceMsg}.`);
+            const waHref = `https://wa.me/58424000000?text=${wa}`;
 
             const itemImg = getProductImage(item);
-            // Para forros siempre mostramos el logo Zega (todos los forros son Zega)
-            const brandLogo = item.category === 'Forros' ? '/brands/zega.svg' : getBrandLogo(item.brand);
+
+            // Título limpio estilo Mercado Libre
+            const cleanBrand = (item.brand || '').trim();
+            const cleanModel = (item.model || '').trim();
+            const modelDistinct = cleanModel && cleanModel.toLowerCase() !== cleanBrand.toLowerCase() ? cleanModel : '';
+
+            let cardTitle = '';
+            let cardLine1 = '';
+            let cardLine2 = '';
+            const brandModelStr = [cleanBrand, modelDistinct].filter(Boolean).join(' ');
+
+            if (isTire) {
+                const compactMeasure = sizeDisplay.replace(/\s+/g, '');
+                cardLine1 = `Caucho ${compactMeasure}`;
+                cardLine2 = brandModelStr;
+                cardTitle = `${cardLine1} ${cardLine2}`.trim();
+            } else if (item.category === 'Forros') {
+                cardLine1 = `Forros ${brandModelStr || 'de Asiento'}`;
+                cardLine2 = 'Zega';
+                cardTitle = `${cardLine1} ${cardLine2}`.trim();
+            } else if (item.category === 'Rines') {
+                cardLine1 = item.rim ? `Rin ${item.rim}"` : 'Rin de Lujo';
+                cardLine2 = brandModelStr;
+                cardTitle = `${cardLine1} ${cardLine2}`.trim();
+            } else {
+                cardLine1 = cleanBrand || sizeDisplay;
+                cardLine2 = modelDistinct || item.category || '';
+                cardTitle = [cardLine1, cardLine2].filter(Boolean).join(' ');
+            }
 
             const card = document.createElement('div');
             card.className = 'product-card';
-            // Resaltar las tarjetas que coinciden con la medida del vehículo
             if (hasSections && index < matchedCount) {
                 card.classList.add('vehicle-match');
             }
-            card.style.cursor = itemImg ? 'pointer' : 'default';
+            card.style.cursor = 'pointer';
             card.innerHTML = `
                 <div class="card-img-wrap">
                     ${itemImg 
-                        ? `<img src="${itemImg}" alt="${item.brand} ${item.model}" class="product-img" loading="lazy" />`
+                        ? `<img src="${itemImg}" alt="${cardTitle}" class="product-img" loading="lazy" />`
                         : `<div class="card-img-placeholder">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="44" height="44">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="36" height="36">
                                     <path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                                 </svg>
-                                <span>Foto no disponible</span>
+                                <span>Sin foto</span>
                            </div>`
                     }
-                    ${item.category === 'Cauchos' && item.terrain
-                    ? `<span class="card-terrain-badge ${tclass}">${item.terrain}</span>`
-                    : ''}
+                    ${showLowStock
+                        ? `<span class="ml-low-stock-badge">${stockLabel}</span>`
+                        : ''}
                 </div>
-                	<div class="card-body">
-                    ${brandLogo 
-                        ? `<div class="card-brand-logo-wrap"><img src="${brandLogo}" alt="${item.category === 'Forros' ? 'Zega' : item.brand}" class="card-brand-logo" /></div>` 
-                        : (item.brand ? `<span class="card-brand">${item.brand}</span>` : '')}
-                    ${item.category === 'Forros'
-                        ? `<span class="card-brand">${item.brand}</span>${item.model ? `<span class="card-model">${item.model}</span>` : ''}`
-                        : (item.model && item.model.trim().toLowerCase() !== item.brand.trim().toLowerCase() ? `<span class="card-model">${item.model}</span>` : '')}
-                    ${sizeDisplay && item.category !== 'Forros' ? `<span class="card-size">${sizeDisplay}</span>` : ''}
-                    <span class="card-stock ${stockClass}">${stockLabel}</span>
-                    <div class="card-footer">
-                        <div class="card-pricing">
-                            <span class="card-price-label">Ref. BCV</span>
-                            <div class="card-price-main">${bcvPriceText}</div>
-                        </div>
-                    </div>
+                <div class="card-body">
+                    <h3 class="ml-title">
+                        <span class="ml-title-main">${cardLine1}</span>
+                        ${cardLine2 ? `<span class="ml-title-brand">${cardLine2}</span>` : ''}
+                    </h3>
+                    <div class="ml-price">${mlPriceHtml}</div>
+                    <div class="ml-benefit">Montaje gratis</div>
                 </div>`;
 
-            card.style.cursor = 'pointer';
-            card.addEventListener('click', (e) => {
+            card.addEventListener('click', () => {
                 const _itemForCart = { id: item.id || (item.brand + item.model + sizeDisplay), name: (item.brand + (item.model ? ' ' + item.model : '')), size: sizeDisplay, price: item.price || 0, image: itemImg || getProductImage(item), stock: item.qty };
                 if (typeof window._setModalCartItem === 'function') window._setModalCartItem(_itemForCart);
                 openZoomModal({
@@ -1432,7 +1469,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     bcvPrice: bcvPriceText,
                     divisaPrice: divisaPriceText,
                     hasDivisa: hasDivisa,
-                    waUrl: `https://wa.me/58424000000?text=${wa}`
+                    waUrl: waHref
                 });
             });
 
@@ -1588,28 +1625,34 @@ document.addEventListener('DOMContentLoaded', () => {
             zoomBrand.classList.remove('hidden');
         }
 
-        // Full Product Title
+        // Full Product Title (limpio y legible estilo Boceto C)
         if (zoomTitle) {
-            if (data.rawCol0 && data.rawCol0.length > 5) {
-                zoomTitle.textContent = data.rawCol0.trim().toUpperCase();
-            } else if (data.size) {
-                zoomTitle.textContent = `${brandStr} ${data.size} ${data.model || ''}`.trim();
+            const cleanBrand = (data.brand || '').trim();
+            const cleanModel = (data.model || '').trim();
+            const distinctModel = cleanModel && cleanModel.toLowerCase() !== cleanBrand.toLowerCase() ? cleanModel : '';
+            if (data.category === 'Cauchos') {
+                const measureStr = (data.size || data.rawCol0 || '').replace(/\s+/g, '');
+                zoomTitle.textContent = `Caucho ${[measureStr, cleanBrand, distinctModel].filter(Boolean).join(' ')}`;
+            } else if (data.size && data.category !== 'Forros') {
+                zoomTitle.textContent = [cleanBrand, distinctModel, data.size].filter(Boolean).join(' ');
             } else {
-                zoomTitle.textContent = `${brandStr} ${data.model || 'PRODUCTO'}`.trim();
+                zoomTitle.textContent = [cleanBrand, distinctModel || 'Producto'].filter(Boolean).join(' ');
             }
         }
 
-        // Subtitle (Brand - Model / Spec)
+        // Subtitle (Marca / Categoría)
         if (zoomSize) {
             if (data.category === 'Forros') {
-                zoomSize.textContent = `ZEGA - JUEGO DE FORROS ${data.model || ''}`.trim();
+                zoomSize.textContent = `Zega • Juego de Forros`;
+            } else if (data.category === 'Cauchos') {
+                const terrainTxt = data.terrain === 'MT' ? 'Barro (MT)' : data.terrain === 'AT' ? 'Todo Terreno (AT)' : 'Turismo (HT)';
+                zoomSize.textContent = `${data.brand || ''} • ${terrainTxt}`.replace(/^\s*•\s*/, '');
             } else {
-                const subDetail = data.model || (data.width ? `${data.width}/${data.profile} R${data.rim}` : data.category);
-                zoomSize.textContent = `${brandStr} - ${subDetail}`.toUpperCase();
+                zoomSize.textContent = data.category || '';
             }
         }
 
-        // Floating Hero Price & Stock — siempre en BCV
+        // Price & Stock — siempre en BCV
         if (zoomHeroPrice) {
             zoomHeroPrice.textContent = data.bcvPrice;
         }
@@ -1617,54 +1660,52 @@ document.addEventListener('DOMContentLoaded', () => {
         if (zoomHeroStockNum) zoomHeroStockNum.textContent = qtyDisplay;
         if (zoomFooterStock) zoomFooterStock.textContent = qtyDisplay;
 
-        // Specs Row
+        // Specs Table (Estilo Boceto C — etiquetas limpias)
         if (data.category === 'Cauchos') {
-            // 5 columnas para cauchos
             if (zoomSpecsRow) zoomSpecsRow.classList.add('cols-5');
             if (zoomSpecColVenc) zoomSpecColVenc.style.display = '';
 
-            if (zoomSpecLabel1) zoomSpecLabel1.textContent = 'MEDIDA';
-            if (zoomSpecMedida) zoomSpecMedida.textContent = data.width && data.profile ? `${data.width}/${data.profile}` : (data.size || 'STD');
-            if (zoomSpecLabel2) zoomSpecLabel2.textContent = 'RIN';
-            if (zoomSpecRin) zoomSpecRin.textContent = data.rim ? `R${data.rim}` : 'R15';
-            if (zoomSpecLabel3) zoomSpecLabel3.textContent = 'TERRENO';
-            if (zoomSpecTerreno) zoomSpecTerreno.textContent = (data.terrain || 'H/T').toUpperCase();
-            if (zoomSpecLabel4) zoomSpecLabel4.textContent = 'TREADWEAR';
+            if (zoomSpecLabel1) zoomSpecLabel1.textContent = 'Medida';
+            if (zoomSpecMedida) zoomSpecMedida.textContent = data.size ? data.size.replace(/\s+/g, '') : (data.width && data.profile ? `${data.width}/${data.profile}R${data.rim}` : 'Estándar');
+            if (zoomSpecLabel2) zoomSpecLabel2.textContent = 'Rin';
+            if (zoomSpecRin) zoomSpecRin.textContent = data.rim ? `${data.rim}"` : '15"';
+            if (zoomSpecLabel3) zoomSpecLabel3.textContent = 'Terreno';
+            if (zoomSpecTerreno) zoomSpecTerreno.textContent = (data.terrain || 'HT').toUpperCase();
+            if (zoomSpecLabel4) zoomSpecLabel4.textContent = 'Treadwear';
             if (zoomSpecUnd) zoomSpecUnd.textContent = String(getTreadwear(data.brand));
-            if (zoomSpecLabel5) zoomSpecLabel5.textContent = 'FABRIC.';
-            if (zoomSpecVenc) zoomSpecVenc.textContent = getDotExpDate();
+            if (zoomSpecLabel5) zoomSpecLabel5.textContent = 'Fabricación';
+            if (zoomSpecVenc) zoomSpecVenc.textContent = `DOT ${getDotExpDate()}`;
         } else {
-            // 4 columnas para el resto de categorías
             if (zoomSpecsRow) zoomSpecsRow.classList.remove('cols-5');
             if (zoomSpecColVenc) zoomSpecColVenc.style.display = 'none';
 
             if (data.category === 'Rines') {
-                if (zoomSpecLabel1) zoomSpecLabel1.textContent = 'DIÁMETRO';
-                if (zoomSpecMedida) zoomSpecMedida.textContent = data.rim ? `R${data.rim}` : 'R15';
-                if (zoomSpecLabel2) zoomSpecLabel2.textContent = 'TIPO';
-                if (zoomSpecRin) zoomSpecRin.textContent = 'DE LUJO';
-                if (zoomSpecLabel3) zoomSpecLabel3.textContent = 'MATERIAL';
-                if (zoomSpecTerreno) zoomSpecTerreno.textContent = 'ALUMINIO';
-                if (zoomSpecLabel4) zoomSpecLabel4.textContent = 'UND';
-                if (zoomSpecUnd) zoomSpecUnd.textContent = 'JUEGO / PZ';
+                if (zoomSpecLabel1) zoomSpecLabel1.textContent = 'Diámetro';
+                if (zoomSpecMedida) zoomSpecMedida.textContent = data.rim ? `Rin ${data.rim}"` : 'Rin 15"';
+                if (zoomSpecLabel2) zoomSpecLabel2.textContent = 'Tipo';
+                if (zoomSpecRin) zoomSpecRin.textContent = 'De Lujo';
+                if (zoomSpecLabel3) zoomSpecLabel3.textContent = 'Material';
+                if (zoomSpecTerreno) zoomSpecTerreno.textContent = 'Aluminio';
+                if (zoomSpecLabel4) zoomSpecLabel4.textContent = 'Unidad';
+                if (zoomSpecUnd) zoomSpecUnd.textContent = 'Juego / Pieza';
             } else if (data.category === 'Baterías') {
-                if (zoomSpecLabel1) zoomSpecLabel1.textContent = 'TIPO';
-                if (zoomSpecMedida) zoomSpecMedida.textContent = 'SELLADA';
-                if (zoomSpecLabel2) zoomSpecLabel2.textContent = 'GARANTÍA';
-                if (zoomSpecRin) zoomSpecRin.textContent = '6 MESES';
-                if (zoomSpecLabel3) zoomSpecLabel3.textContent = 'VOLTAJE';
+                if (zoomSpecLabel1) zoomSpecLabel1.textContent = 'Tipo';
+                if (zoomSpecMedida) zoomSpecMedida.textContent = 'Sellada';
+                if (zoomSpecLabel2) zoomSpecLabel2.textContent = 'Garantía';
+                if (zoomSpecRin) zoomSpecRin.textContent = '6 Meses';
+                if (zoomSpecLabel3) zoomSpecLabel3.textContent = 'Voltaje';
                 if (zoomSpecTerreno) zoomSpecTerreno.textContent = '12V';
-                if (zoomSpecLabel4) zoomSpecLabel4.textContent = 'UND';
-                if (zoomSpecUnd) zoomSpecUnd.textContent = 'BATERÍA';
+                if (zoomSpecLabel4) zoomSpecLabel4.textContent = 'Marca';
+                if (zoomSpecUnd) zoomSpecUnd.textContent = data.brand || 'Batería';
             } else {
-                if (zoomSpecLabel1) zoomSpecLabel1.textContent = 'CAT';
-                if (zoomSpecMedida) zoomSpecMedida.textContent = data.category || 'AUTO';
-                if (zoomSpecLabel2) zoomSpecLabel2.textContent = 'MARCA';
-                if (zoomSpecRin) zoomSpecRin.textContent = data.brand || '';
-                if (zoomSpecLabel3) zoomSpecLabel3.textContent = 'ESTADO';
-                if (zoomSpecTerreno) zoomSpecTerreno.textContent = 'NUEVO';
-                if (zoomSpecLabel4) zoomSpecLabel4.textContent = 'UND';
-                if (zoomSpecUnd) zoomSpecUnd.textContent = 'PIEZA';
+                if (zoomSpecLabel1) zoomSpecLabel1.textContent = 'Categoría';
+                if (zoomSpecMedida) zoomSpecMedida.textContent = data.category || 'Autopartes';
+                if (zoomSpecLabel2) zoomSpecLabel2.textContent = 'Marca';
+                if (zoomSpecRin) zoomSpecRin.textContent = data.brand || '—';
+                if (zoomSpecLabel3) zoomSpecLabel3.textContent = 'Estado';
+                if (zoomSpecTerreno) zoomSpecTerreno.textContent = 'Nuevo';
+                if (zoomSpecLabel4) zoomSpecLabel4.textContent = 'Presentación';
+                if (zoomSpecUnd) zoomSpecUnd.textContent = 'Unidad';
             }
         }
 
@@ -2781,37 +2822,40 @@ document.addEventListener('DOMContentLoaded', () => {
     resetBtn.addEventListener('click', resetAll);
     resetNoRes.addEventListener('click', resetAll);
 
-    // ── Mobile Nav ─────────────────────────────────────────
+    // ── Mobile Nav & Header Shortcuts ──────────────────────
     const mobHome = document.getElementById('mob-nav-home');
     const mobSearch = document.getElementById('mob-nav-search');
     const mobCats = document.getElementById('mob-nav-cats');
-    const mobFilters = document.getElementById('mob-nav-filters');
+    const mobVehicle = document.getElementById('mob-nav-vehicle');
+    const mfbVehicleBtn = document.getElementById('mfb-vehicle-btn');
+    const desktopVehicleBtn = document.getElementById('desktop-vehicle-btn');
+    const brandLogoHome = document.getElementById('brand-logo-home');
 
-    if (mobHome) {
-        mobHome.addEventListener('click', (e) => {
-            e.preventDefault();
-            // Limpiar todos los filtros y mostrar catálogo completo
-            state.category = '';
-            state.categories = [];
-            state.rim = '';
-            state.width = '';
-            state.profile = '';
-            state.terrain = '';
-            state.search = '';
-            if (searchInput) searchInput.value = '';
-            [categoryList, rimList, terrainList].forEach(list => {
-                if (list) list.querySelectorAll('.filter-item').forEach((item, i) => item.classList.toggle('active', i === 0));
-            });
-            syncMobileFilterBar();
-            launchCatalog();
+    function goHomeCatalog(e) {
+        if (e) e.preventDefault();
+        state.category = '';
+        state.categories = [];
+        state.rim = '';
+        state.width = '';
+        state.profile = '';
+        state.terrain = '';
+        state.search = '';
+        if (searchInput) searchInput.value = '';
+        [categoryList, rimList, terrainList].forEach(list => {
+            if (list) list.querySelectorAll('.filter-item').forEach((item, i) => item.classList.toggle('active', i === 0));
         });
+        syncMobileFilterBar();
+        launchCatalog();
     }
+
+    if (mobHome) mobHome.addEventListener('click', goHomeCatalog);
+    if (brandLogoHome) brandLogoHome.addEventListener('click', goHomeCatalog);
 
     if (mobSearch) {
         mobSearch.addEventListener('click', (e) => {
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: 'smooth' });
-            setTimeout(() => searchInput.focus(), 300);
+            setTimeout(() => searchInput && searchInput.focus(), 300);
         });
     }
 
@@ -2821,6 +2865,17 @@ document.addEventListener('DOMContentLoaded', () => {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     }
+
+    function openVehiclePicker(e) {
+        if (e) e.preventDefault();
+        state.category = 'Cauchos';
+        state.categories = ['Cauchos'];
+        enterWizardMode(2);
+    }
+
+    if (mobVehicle) mobVehicle.addEventListener('click', openVehiclePicker);
+    if (mfbVehicleBtn) mfbVehicleBtn.addEventListener('click', openVehiclePicker);
+    if (desktopVehicleBtn) desktopVehicleBtn.addEventListener('click', openVehiclePicker);
 
 
     // ══════════════════════════════════════════════════════════
@@ -2841,13 +2896,20 @@ document.addEventListener('DOMContentLoaded', () => {
         return cart.reduce((s, i) => s + i.price * i.qty, 0);
     }
 
-    // ── Badge del nav ──
+    // ── Badge del nav (móvil + escritorio) ──
     const cartNavBadge = document.getElementById('cart-nav-badge');
+    const desktopCartBadge = document.getElementById('desktop-cart-badge');
+    const desktopCartBtn = document.getElementById('desktop-cart-btn');
     function updateCartBadge() {
-        if (!cartNavBadge) return;
         const n = cartTotalItems();
-        cartNavBadge.textContent = n;
-        cartNavBadge.classList.toggle('hidden', n === 0);
+        if (cartNavBadge) {
+            cartNavBadge.textContent = n;
+            cartNavBadge.classList.toggle('hidden', n === 0);
+        }
+        if (desktopCartBadge) {
+            desktopCartBadge.textContent = n;
+            desktopCartBadge.classList.toggle('hidden', n === 0);
+        }
     }
     updateCartBadge();
 
@@ -2876,6 +2938,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (cartDrawerClose)   cartDrawerClose.addEventListener('click', closeCartDrawer);
     if (cartDrawerBackdrop) cartDrawerBackdrop.addEventListener('click', closeCartDrawer);
     if (mobNavCart) mobNavCart.addEventListener('click', (e) => { e.preventDefault(); openCartDrawer(); });
+    if (desktopCartBtn) desktopCartBtn.addEventListener('click', (e) => { e.preventDefault(); openCartDrawer(); });
 
     // ── Render items ──
     function renderCartDrawer() {
@@ -3065,6 +3128,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const tbLocationText = document.getElementById('tb-location-text');
     const tbCitaBtn = document.getElementById('tb-cita-btn');
 
+    const homeLocationBtn = document.getElementById('home-location-btn');
+    const homeLocationText = document.getElementById('home-location-text');
+
     let _locationAllowed = false;
 
     function requestUserLocation() {
@@ -3079,6 +3145,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (tbLocationText) {
             tbLocationText.textContent = 'Accediendo a tu ubicación...';
+        }
+        if (homeLocationText) {
+            homeLocationText.textContent = 'Buscando tienda aliada cercana...';
         }
 
         navigator.geolocation.getCurrentPosition(
@@ -3098,6 +3167,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     `;
                     tbLocationBtn.title = 'Ubicación permitida con éxito.';
                 }
+                if (homeLocationBtn && homeLocationText) {
+                    homeLocationBtn.classList.add('is-located');
+                    homeLocationText.textContent = 'LAMO C.A. • Tienda aliada más cercana';
+                }
             },
             (err) => {
                 console.warn('Error al solicitar ubicación:', err);
@@ -3113,6 +3186,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     } else {
                         tbLocationText.textContent = 'Permitir ubicación para mostrar la tienda más cercana';
                     }
+                }
+                if (homeLocationText) {
+                    homeLocationText.textContent = 'LAMO C.A. y Servicauchos Libertador · Toca para ubicar';
                 }
             },
             {
@@ -3134,6 +3210,235 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    if (homeLocationBtn) {
+        homeLocationBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (_locationAllowed) {
+                alert('✓ Tiendas aliadas activas: Autoperiquitos y Cauchos LAMO C.A. y Servicauchos Libertador.');
+                return;
+            }
+            requestUserLocation();
+        });
+    }
+
+    // ══════════════════════════════════════════════════════════
+    // CARRUSEL GANCHO CASHEA + VITRINA "MÁS BUSCADOS HOY"
+    // ══════════════════════════════════════════════════════════
+    const spotlightTrack = document.getElementById('spotlight-track');
+    const spotlightDots = document.getElementById('spotlight-dots');
+    const featuredTrack = document.getElementById('home-featured-track');
+    const featuredSeeAllBtn = document.getElementById('hfs-see-all-btn');
+
+    function initSpotlightCarousel() {
+        if (!spotlightTrack) return;
+
+        // Mantener la tarjeta fija (Cashea) siempre primero y mezclar aleatoriamente las demás
+        const allCards = Array.from(spotlightTrack.querySelectorAll('.spotlight-card'));
+        const pinned = allCards.filter(c => c.dataset.spotlightPinned === 'true');
+        const rotating = allCards.filter(c => c.dataset.spotlightPinned !== 'true');
+        for (let i = rotating.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [rotating[i], rotating[j]] = [rotating[j], rotating[i]];
+        }
+        const cards = [...pinned, ...rotating];
+        cards.forEach(card => spotlightTrack.appendChild(card));
+
+        const dots = spotlightDots ? Array.from(spotlightDots.querySelectorAll('.sdot')) : [];
+
+        // Empezar siempre en la primera tarjeta (Cashea)
+        function centerInitialCard() {
+            if (window.innerWidth > 768) return;
+            spotlightTrack.scrollTo({ left: 0, behavior: 'auto' });
+            dots.forEach((d, idx) => d.classList.toggle('active', idx === 0));
+        }
+
+        requestAnimationFrame(() => {
+            centerInitialCard();
+            setTimeout(centerInitialCard, 120);
+        });
+
+        // Sincronizar indicadores al deslizar
+        let scrollRaf = null;
+        spotlightTrack.addEventListener('scroll', () => {
+            if (scrollRaf) return;
+            scrollRaf = requestAnimationFrame(() => {
+                scrollRaf = null;
+                const center = spotlightTrack.scrollLeft + spotlightTrack.clientWidth / 2;
+                let closestIdx = 0;
+                let minDist = Infinity;
+                cards.forEach((card, idx) => {
+                    const cardCenter = card.offsetLeft + card.clientWidth / 2;
+                    const dist = Math.abs(center - cardCenter);
+                    if (dist < minDist) {
+                        minDist = dist;
+                        closestIdx = idx;
+                    }
+                });
+                dots.forEach((d, idx) => d.classList.toggle('active', idx === closestIdx));
+            });
+        }, { passive: true });
+
+        // Click en indicadores
+        dots.forEach((dot, idx) => {
+            dot.addEventListener('click', () => {
+                const targetCard = cards[idx];
+                if (!targetCard) return;
+                const targetLeft = targetCard.offsetLeft - (spotlightTrack.clientWidth - targetCard.clientWidth) / 2;
+                spotlightTrack.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+            });
+        });
+
+        // Click en tarjeta gancho -> filtrar catálogo y bajar suavemente
+        cards.forEach(card => {
+            const activateCard = () => {
+                const cat = card.dataset.spotlightCat || '';
+                const terrain = card.dataset.spotlightTerrain || '';
+                state.category = cat;
+                state.categories = cat ? [cat] : [];
+                state.rim = '';
+                state.terrain = terrain;
+                state.search = '';
+                state.vehicleMeasure = '';
+                if (searchInput) searchInput.value = '';
+
+                if (categoryList) {
+                    categoryList.querySelectorAll('.filter-item').forEach(item =>
+                        item.classList.toggle('active', (item.dataset.value || '') === cat)
+                    );
+                }
+                if (rimList) {
+                    rimList.querySelectorAll('.filter-item').forEach((item, i) =>
+                        item.classList.toggle('active', i === 0)
+                    );
+                }
+                if (terrainList) {
+                    terrainList.querySelectorAll('.filter-item').forEach(item =>
+                        item.classList.toggle('active', (item.dataset.value || '') === terrain)
+                    );
+                }
+
+                syncMobileFilterBar();
+                applyFilters();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            card.addEventListener('click', activateCard);
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    activateCard();
+                }
+            });
+        });
+    }
+
+    initSpotlightCarousel();
+
+    // Vitrina "Más buscados hoy" (poblada con productos reales en stock con foto)
+    function renderFeaturedStrip() {
+        if (!featuredTrack || !products.length) return;
+        featuredTrack.innerHTML = '';
+
+        // Seleccionar cauchos variados con foto real y stock disponible (R13, R14, R15, R16, R17)
+        const candidates = products.filter(p => p.qty > 0 && p.category === 'Cauchos' && getProductImage(p));
+        const picked = [];
+        const seenRims = new Set();
+
+        // Primera pasada: uno representativo por rin popular
+        [14, 15, 16, 13, 17, 18].forEach(r => {
+            const match = candidates.find(p => p.rim === r && !picked.includes(p));
+            if (match) {
+                picked.push(match);
+                seenRims.add(r);
+            }
+        });
+        // Completar hasta 8 con variedad de marcas
+        for (const p of candidates) {
+            if (picked.length >= 8) break;
+            if (!picked.includes(p)) picked.push(p);
+        }
+
+        picked.forEach(item => {
+            const itemImg = getProductImage(item);
+            const sizeDisplay = item.rawCol0 || (item.profile > 0
+                ? `${item.width}/${item.profile}R${item.rim}`
+                : `${item.width}R${item.rim}`);
+            const compactMeasure = sizeDisplay.replace(/\s+/g, '');
+            const cleanBrand = (item.brand || '').trim();
+            const cleanModel = (item.model || '').trim();
+            const modelDistinct = cleanModel && cleanModel.toLowerCase() !== cleanBrand.toLowerCase() ? cleanModel : '';
+            const titleText = [cleanBrand, modelDistinct].filter(Boolean).join(' ') || 'Caucho';
+            const bcvPriceText = `$${item.price.toFixed(2)}`;
+            const [fWhole, fCents] = item.price.toFixed(2).split('.');
+            const fPriceHtml = `<span class="ml-price-sym">$</span><span class="ml-price-int">${fWhole}</span>${fCents !== '00' ? `<sup class="ml-price-cents">${fCents}</sup>` : ''}`;
+            const wa = encodeURIComponent(`Hola TusCauchos.com, quiero hacer cita para el caucho ${cleanBrand} ${cleanModel} medida ${sizeDisplay} — Ref. BCV: ${bcvPriceText}.`);
+            const waHref = `https://wa.me/58424000000?text=${wa}`;
+            const stockClass = item.qty < 4 ? 'low-stock' : 'in-stock';
+            const stockLabel = item.qty === 1 ? '¡Última!' : item.qty < 4 ? `Quedan ${item.qty} uds` : 'Disponible';
+            const showLowStock = item.qty > 0 && item.qty < 4;
+            const brandDesc = getBrandDescription(item);
+
+            const mini = document.createElement('article');
+            mini.className = 'hfs-card';
+            mini.innerHTML = `
+                <div class="hfs-img-wrap">
+                    <img src="${itemImg}" alt="${compactMeasure} ${titleText}" class="hfs-img" loading="lazy" />
+                    ${showLowStock ? `<span class="ml-low-stock-badge ml-low-stock-badge--sm">${stockLabel}</span>` : ''}
+                </div>
+                <div class="hfs-body">
+                    <div class="hfs-brand">Caucho ${compactMeasure}</div>
+                    <div class="hfs-measure">${titleText}</div>
+                    <div class="ml-price ml-price--sm">${fPriceHtml}</div>
+                    <div class="ml-benefit ml-benefit--sm">Montaje gratis</div>
+                </div>
+            `;
+
+            mini.addEventListener('click', () => {
+                const _itemForCart = {
+                    id: item.id || (item.brand + item.model + sizeDisplay),
+                    name: (item.brand + (item.model ? ' ' + item.model : '')),
+                    size: sizeDisplay,
+                    price: item.price || 0,
+                    image: itemImg,
+                    stock: item.qty
+                };
+                if (typeof window._setModalCartItem === 'function') window._setModalCartItem(_itemForCart);
+                openZoomModal({
+                    image: itemImg,
+                    category: item.category,
+                    brand: item.brand,
+                    model: item.model,
+                    size: sizeDisplay,
+                    desc: brandDesc,
+                    stockClass,
+                    stockLabel,
+                    qty: item.qty,
+                    rawCol0: item.rawCol0,
+                    width: item.width,
+                    profile: item.profile,
+                    rim: item.rim,
+                    terrain: item.terrain,
+                    id: item.id,
+                    bcvPrice: bcvPriceText,
+                    divisaPrice: '',
+                    hasDivisa: false,
+                    waUrl: waHref
+                });
+            });
+
+            featuredTrack.appendChild(mini);
+        });
+    }
+
+    if (featuredSeeAllBtn) {
+        featuredSeeAllBtn.addEventListener('click', () => {
+            const target = document.getElementById('catalog-heading') || catalogEl;
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    }
+
     // Evento Agenda tu Cita
     if (tbCitaBtn) {
         tbCitaBtn.addEventListener('click', (e) => {
@@ -3149,6 +3454,7 @@ document.addEventListener('DOMContentLoaded', () => {
         populateForrosSelects();
         populateTripasSelects();
         syncMobileFilterBar();
+        renderFeaturedStrip();
         // Siempre actualizar el catálogo cuando lleguen los datos,
         // tanto si el wizard sigue activo como si el usuario ya saltó al catálogo
         applyFilters();

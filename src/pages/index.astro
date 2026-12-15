@@ -1,5 +1,6 @@
 ---
 import '../styles/style.css';
+import '../styles/marketplace.css';
 ---
 <!DOCTYPE html>
 <html lang="es">
@@ -7,62 +8,72 @@ import '../styles/style.css';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LAMO C.A. — Catálogo de Cauchos y Accesorios</title>
+    <title>TusCauchos.com — Catálogo de Cauchos y Accesorios</title>
     <meta name="description"
         content="Catálogo oficial de LAMO C.A. Autoperiquitos y Cauchos. Encuentra cauchos, rines, lubricantes, baterías y más al mejor precio.">
     <link rel="icon" type="image/png" href="/icon.PNG">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800;1,900&family=Barlow+Condensed:wght@600;700;800&family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&display=swap"
         rel="stylesheet">
 
 </head>
 
-<body class="app-wizard-mode">
+<!-- Temporalmente sin class="app-wizard-mode" para trabajar directo en el inventario -->
+<body>
 
-    <!-- ══════════ NAVBAR ══════════ -->
-    <nav class="navbar">
+    <!-- ══════════ NAVBAR (NAVY SOBRIO ESTILO MARKETPLACE) ══════════ -->
+    <header class="navbar">
         <div class="navbar-inner">
-    <!--
-    ══════════════════════════════════════════════════════════════════
-    LOGOS TIENDAS ALIADAS — GUARDADOS PARA USO FUTURO
-    (Sistema "Hacer Cita" — ver AGENTS.md §8)
-    ══════════════════════════════════════════════════════════════════
-
-    Logo LAMO C.A.:
-    <div class="brand-css-logo">
-        <div class="brand-name-css">
-            <span class="brand-lamo">LAMO</span>
-            <span class="brand-ca">C.A.</span>
-        </div>
-        <span class="brand-tag-css">AUTOPERIQUITOS Y CAUCHOS</span>
-    </div>
-
-    Divisor:
-    <div class="brand-divider" aria-hidden="true"></div>
-
-    Logo Servi Cauchos Libertador C.A.:
-    <div class="brand-css-logo servi-logo">
-        <div class="servi-name-css">
-            <span class="cauchos-word">LIBERTADOR</span>
-        </div>
-        <span class="servi-tag-css">
-            <span class="servi-tag-white">Servi</span>
-            <span class="servi-tag-orange">Cauchos C.A.</span>
-        </span>
-    </div>
-    ══════════════════════════════════════════════════════════════════
-    -->
-
-            <!-- ── Logo principal TUSCAUCHOS.com ── -->
-            <div class="brand-css-logo">
-                <div class="brand-name-css">
-                    <span class="brand-tus">TUS</span><span class="brand-cauchos">CAUCHOS</span><span class="brand-com">.com</span>
+            <!-- ── Logo principal TUSCAUCHOS.com con neumático exacto del Boceto A ── -->
+            <a href="#" class="brand-css-logo" id="brand-logo-home" aria-label="TusCauchos.com Inicio">
+                <img src="/logos/tuscauchos-tire.svg" alt="" class="brand-tire-icon" aria-hidden="true" />
+                <div class="brand-wordmark">
+                    <span class="brand-title-main">TUSCAUCHOS</span>
+                    <span class="brand-title-com">.com</span>
                 </div>
-                <span class="brand-tag-css">TU TIENDA DE CAUCHOS ONLINE</span>
+            </a>
+
+            <!-- ── Buscador integrado en cabecera ── -->
+            <div class="search-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input type="text" id="search" class="search-input" placeholder="¿Qué medida o repuesto buscas hoy?">
             </div>
 
+            <!-- ── Acciones rápidas escritorio ── -->
+            <div class="navbar-actions">
+                <button type="button" class="nav-action-btn" id="desktop-vehicle-btn" title="Filtrar por tu vehículo">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-2 4C1.2 12.3 1 12.6 1 13v3c0 .6.4 1 1 1h2"/>
+                        <circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>
+                    </svg>
+                    <span>Tu Carro</span>
+                </button>
+                <button type="button" class="nav-action-btn nav-cart-btn" id="desktop-cart-btn" title="Ver carrito">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span>Carrito</span>
+                    <span class="desktop-cart-badge hidden" id="desktop-cart-badge">0</span>
+                </button>
+                <a href="https://wa.me/58424000000?text=Hola%20TusCauchos.com%2C%20necesito%20asesor%C3%ADa%20con%20un%20caucho." target="_blank" rel="noopener" class="nav-action-btn nav-wa-link">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                        <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/>
+                    </svg>
+                    <span>Asesoría WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ══════════ SUB-BARRA DE CATEGORÍAS (ESCRITORIO) ══════════ -->
+    <div class="topbar">
+        <div class="topbar-inner">
             <nav class="nav-links" id="category-list">
                 <a href="#" class="nav-link filter-item active" data-value="">Inicio</a>
                 <a href="#" class="nav-link filter-item" data-value="Cauchos">Cauchos</a>
@@ -70,23 +81,10 @@ import '../styles/style.css';
                 <a href="#" class="nav-link filter-item" data-value="Baterías">Baterías</a>
                 <a href="#" class="nav-link filter-item" data-value="Lubricantes">Lubricantes</a>
                 <a href="#" class="nav-link filter-item" data-value="Refrigerantes">Refrigerantes</a>
-                <a href="#" class="nav-link filter-item" data-value="Pastillas">Pastillas de Frenos</a>
-                <a href="#" class="nav-link filter-item" data-value="Tripas/Protectores">Tripas y Protectores</a>
-                <a href="#" class="nav-link filter-item" data-value="Forros">Forros de Asiento</a>
+                <a href="#" class="nav-link filter-item" data-value="Pastillas">Pastillas</a>
+                <a href="#" class="nav-link filter-item" data-value="Tripas/Protectores">Tripas</a>
+                <a href="#" class="nav-link filter-item" data-value="Forros">Forros</a>
             </nav>
-        </div>
-    </nav>
-
-    <!-- ══════════ SEARCH BAR ══════════ -->
-    <div class="topbar">
-        <div class="topbar-inner">
-            <div class="search-wrap">
-                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="11" cy="11" r="8" />
-                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                </svg>
-                <input type="text" id="search" class="search-input" placeholder="Buscar por marca, medida, producto…">
-            </div>
         </div>
     </div>
 
@@ -100,10 +98,11 @@ import '../styles/style.css';
             <!-- Logo centrado sobre el hero -->
             <div class="wizard-hero-top">
                 <div class="brand-css-logo wizard-logo-center">
-                    <div class="brand-name-css">
-                        <span class="brand-tus">TUS</span><span class="brand-cauchos">CAUCHOS</span><span class="brand-com">.com</span>
+                    <img src="/logos/tuscauchos-tire.svg" alt="" class="brand-tire-icon" aria-hidden="true" />
+                    <div class="brand-wordmark">
+                        <span class="brand-title-main">TUSCAUCHOS</span>
+                        <span class="brand-title-com">.com</span>
                     </div>
-                    <span class="brand-tag-css">TU TIENDA DE CAUCHOS ONLINE</span>
                 </div>
             </div>
 
@@ -301,7 +300,7 @@ import '../styles/style.css';
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
                         <span>Vehículo:</span>
                     </button>
-                    <button type="button" class="btn-sheet-clear" id="btn-sheet-clear">Clear</button>
+                    <button type="button" class="btn-sheet-clear" id="btn-sheet-clear">Limpiar</button>
                 </div>
 
                 <!-- Marcas más populares (estilo SimpleTire naranja → nuestro azul) -->
@@ -444,6 +443,108 @@ import '../styles/style.css';
         </div>
     </section>
 
+    <!-- ══════════ BARRA DE UBICACIÓN / TIENDAS ALIADAS (ESTILO PROPUESTA 2) ══════════ -->
+    <div class="home-location-bar" id="home-location-bar">
+        <button type="button" class="home-location-btn" id="home-location-btn">
+            <svg class="hlb-pin" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span id="home-location-text">Selecciona tu tienda aliada más cercana</span>
+            <svg class="hlb-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+        </button>
+    </div>
+
+    <!-- ══════════ CARRUSEL GANCHO ESTILO CASHEA (TIENDAS ALIADAS Y CATEGORÍAS) ══════════ -->
+    <section class="home-spotlight" id="home-spotlight" aria-label="Tiendas aliadas y destacados">
+        <div class="spotlight-track" id="spotlight-track">
+            <!-- Tarjeta 0 (SIEMPRE PRIMERA: Cashea — Árbol de Cauchos) -->
+            <article class="spotlight-card spotlight-card--cashea" data-spotlight-cat="Cauchos" data-spotlight-pinned="true" tabindex="0" role="button">
+                <img src="/spotlight/card-cashea.jpg" alt="TusCauchos con Cashea" class="spotlight-bg-img" loading="eager" />
+                <div class="spotlight-content">
+                    <div class="spotlight-head">
+                        <h2 class="spotlight-title">Táchalo con ilusión</h2>
+                        <p class="spotlight-sub">Estrena tus cauchos hoy en cuotas sin interés con Cashea.</p>
+                    </div>
+                    <div class="spotlight-foot spotlight-foot--cashea">
+                        <img src="/spotlight/logos/cashea-logo.png" alt="Cashea" class="spotlight-logo spotlight-logo--cashea" />
+                        <span class="cashea-promo-note">Bajada de inicial del 15 al 20 de diciembre</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Tarjetas rotativas (orden aleatorio en cada carga) -->
+            <article class="spotlight-card spotlight-card--navy" data-spotlight-cat="Cauchos" tabindex="0" role="button">
+                <img src="/spotlight/card-lamo.jpg" alt="Autoperiquitos y Cauchos LAMO C.A. con Batería Moura" class="spotlight-bg-img" loading="eager" />
+                <div class="spotlight-content">
+                    <div class="spotlight-head">
+                        <h2 class="spotlight-title">Compra y monta hoy mismo</h2>
+                        <p class="spotlight-sub">Cauchos, rines y baterías Moura con instalación garantizada.</p>
+                    </div>
+                    <div class="spotlight-foot spotlight-foot--duo">
+                        <img src="/logos/lamo.png" alt="LAMO C.A." class="spotlight-logo spotlight-logo--lamo" />
+                        <span class="spotlight-logo-sep spotlight-logo-sep--dark" aria-hidden="true"></span>
+                        <img src="/spotlight/logos/moura-logo-dark.png" alt="Moura" class="spotlight-logo spotlight-logo--moura" />
+                    </div>
+                </div>
+            </article>
+
+            <article class="spotlight-card spotlight-card--light" data-spotlight-cat="Baterías" tabindex="0" role="button">
+                <img src="/spotlight/card-libertador.jpg" alt="Servicauchos Libertador y Baterías Moura" class="spotlight-bg-img" loading="eager" />
+                <div class="spotlight-content">
+                    <div class="spotlight-head">
+                        <h2 class="spotlight-title">Equipa tu carro de pies a cabeza</h2>
+                        <p class="spotlight-sub">Baterías Moura, lubricantes y forros a medida con entrega inmediata.</p>
+                    </div>
+                    <div class="spotlight-foot spotlight-foot--duo">
+                        <img src="/logos/libertador.png" alt="Servicauchos Libertador" class="spotlight-logo spotlight-logo--libertador" />
+                        <span class="spotlight-logo-sep spotlight-logo-sep--light" aria-hidden="true"></span>
+                        <img src="/spotlight/logos/moura-logo-light.png" alt="Moura" class="spotlight-logo spotlight-logo--moura" />
+                    </div>
+                </div>
+            </article>
+
+            <article class="spotlight-card spotlight-card--crimson" data-spotlight-cat="Forros" tabindex="0" role="button">
+                <img src="/spotlight/card-forros.jpg" alt="Forros a medida Zega" class="spotlight-bg-img" loading="eager" />
+                <div class="spotlight-content">
+                    <div class="spotlight-head">
+                        <h2 class="spotlight-title">Renueva el interior de tu carro</h2>
+                        <p class="spotlight-sub">Forros a medida Zega para Toyota, Chevrolet y Ford.</p>
+                    </div>
+                    <div class="spotlight-foot">
+                        <img src="/spotlight/logos/zega-official.png" alt="Zega" class="spotlight-logo spotlight-logo--zega" />
+                    </div>
+                </div>
+            </article>
+
+            <article class="spotlight-card spotlight-card--slate" data-spotlight-cat="Cauchos" data-spotlight-terrain="MT" tabindex="0" role="button">
+                <img src="/spotlight/card-4x4.jpg" alt="Cauchos 4x4 MT y AT" class="spotlight-bg-img" loading="eager" />
+                <div class="spotlight-content">
+                    <div class="spotlight-head">
+                        <h2 class="spotlight-title">Listos para el 4x4 y barro MT</h2>
+                        <p class="spotlight-sub">Cauchos MT y AT disponibles en R15, R16, R17 y R18.</p>
+                    </div>
+                    <div class="spotlight-foot spotlight-foot--duo">
+                        <img src="/spotlight/logos/bfgoodrich-dark.png" alt="BFGoodrich" class="spotlight-logo spotlight-logo--bfg" />
+                        <span class="spotlight-logo-sep spotlight-logo-sep--dark" aria-hidden="true"></span>
+                        <img src="/spotlight/logos/mickey-thompson.png" alt="Mickey Thompson M/T" class="spotlight-logo spotlight-logo--mickey" />
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <!-- Indicadores discretos (móvil) -->
+        <div class="spotlight-dots" id="spotlight-dots" aria-hidden="true">
+            <span class="sdot active" data-idx="0"></span>
+            <span class="sdot" data-idx="1"></span>
+            <span class="sdot" data-idx="2"></span>
+            <span class="sdot" data-idx="3"></span>
+            <span class="sdot" data-idx="4"></span>
+        </div>
+    </section>
+
     <!-- ══════════ MAIN LAYOUT ══════════ -->
     <div class="layout">
 
@@ -493,112 +594,64 @@ import '../styles/style.css';
             <button id="reset-btn" class="btn-reset" style="display:none;">Eliminar Filtros</button>
         </aside>
 
-        <!-- ══════════ MOBILE FILTER BAR (chips horizontales) ══════════ -->
+        <!-- ══════════ BARRA DE NAVEGACIÓN Y FILTROS MÓVIL (TABS + SEGMENTADO PREMIUM) ══════════ -->
         <div class="mobile-filter-bar" id="mobile-filter-bar">
-            <!-- Categorías -->
-            <div class="mfb-row" id="mfb-cat-row">
-                <div class="mfb-scroll">
-                    <!-- Todo -->
-                    <button class="mfb-chip active" data-filter="category" data-value="">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
-                            <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
-                        </svg>
-                        Todo
-                    </button>
-                    <!-- Cauchos -->
-                    <button class="mfb-chip" data-filter="category" data-value="Cauchos">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                            <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>
-                            <line x1="12" y1="3" x2="12" y2="8"/><line x1="12" y1="16" x2="12" y2="21"/>
-                            <line x1="3" y1="12" x2="8" y2="12"/><line x1="16" y1="12" x2="21" y2="12"/>
-                        </svg>
-                        Cauchos
-                    </button>
-                    <!-- Rines -->
-                    <button class="mfb-chip" data-filter="category" data-value="Rines">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                            <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>
-                            <line x1="12" y1="3" x2="12" y2="9"/><line x1="12" y1="15" x2="12" y2="21"/>
-                            <line x1="3" y1="12" x2="9" y2="12"/><line x1="15" y1="12" x2="21" y2="12"/>
-                            <line x1="5.6" y1="5.6" x2="9.9" y2="9.9"/><line x1="14.1" y1="14.1" x2="18.4" y2="18.4"/>
-                            <line x1="18.4" y1="5.6" x2="14.1" y2="9.9"/><line x1="9.9" y1="14.1" x2="5.6" y2="18.4"/>
-                        </svg>
-                        Rines
-                    </button>
-                    <!-- Baterías -->
-                    <button class="mfb-chip" data-filter="category" data-value="Baterías">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                            <rect x="2" y="7" width="18" height="11" rx="2"/>
-                            <path d="M20 11h2v3h-2"/>
-                            <line x1="7" y1="12" x2="10" y2="12"/><line x1="8.5" y1="10.5" x2="8.5" y2="13.5"/>
-                            <line x1="13" y1="12" x2="15" y2="12"/>
-                        </svg>
-                        Baterías
-                    </button>
-                    <!-- Lubricantes -->
-                    <button class="mfb-chip" data-filter="category" data-value="Lubricantes">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                            <path d="M12 2C12 2 6 10 6 14a6 6 0 0 0 12 0c0-4-6-12-6-12z"/>
-                        </svg>
-                        Lubricantes
-                    </button>
-                    <!-- Refrigerantes -->
-                    <button class="mfb-chip" data-filter="category" data-value="Refrigerantes">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                            <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/>
-                        </svg>
-                        Refrigerantes
-                    </button>
-                    <!-- Pastillas -->
-                    <button class="mfb-chip" data-filter="category" data-value="Pastillas">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                            <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/>
-                            <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
-                        </svg>
-                        Pastillas
-                    </button>
-                    <!-- Tripas -->
-                    <button class="mfb-chip" data-filter="category" data-value="Tripas/Protectores">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                            <circle cx="12" cy="12" r="9"/>
-                            <path d="M8 12a4 4 0 0 0 8 0"/>
-                        </svg>
-                        Tripas
-                    </button>
-                    <!-- Forros -->
-                    <button class="mfb-chip" data-filter="category" data-value="Forros">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                            <path d="M5 3h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
-                            <path d="M3 12h18v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7z"/>
-                        </svg>
-                        Forros
-                    </button>
+            <!-- Fila 1: Pestañas limpias de Categorías con subrayado activo (sin píldoras) -->
+            <div class="mfb-row mfb-tabs-row" id="mfb-cat-row">
+                <div class="mfb-scroll mfb-tabs-scroll">
+                    <button type="button" class="mfb-chip mfb-tab active" data-filter="category" data-value="">Inicio</button>
+                    <button type="button" class="mfb-chip mfb-tab" data-filter="category" data-value="Cauchos">Cauchos</button>
+                    <button type="button" class="mfb-chip mfb-tab" data-filter="category" data-value="Rines">Rines</button>
+                    <button type="button" class="mfb-chip mfb-tab" data-filter="category" data-value="Baterías">Baterías</button>
+                    <button type="button" class="mfb-chip mfb-tab" data-filter="category" data-value="Lubricantes">Lubricantes</button>
+                    <button type="button" class="mfb-chip mfb-tab" data-filter="category" data-value="Refrigerantes">Refrigerantes</button>
+                    <button type="button" class="mfb-chip mfb-tab" data-filter="category" data-value="Pastillas">Pastillas</button>
+                    <button type="button" class="mfb-chip mfb-tab" data-filter="category" data-value="Tripas/Protectores">Tripas</button>
+                    <button type="button" class="mfb-chip mfb-tab" data-filter="category" data-value="Forros">Forros</button>
                 </div>
             </div>
-            <!-- Rin (sólo visible cuando categoría es Cauchos/Rines/vacía) -->
-            <div class="mfb-row hidden" id="mfb-rim-row">
-                <div class="mfb-scroll">
-                    <span class="mfb-label">Rin</span>
-                    <button class="mfb-chip active" data-filter="rim" data-value="">Todos</button>
-                    <button class="mfb-chip" data-filter="rim" data-value="13">R13</button>
-                    <button class="mfb-chip" data-filter="rim" data-value="14">R14</button>
-                    <button class="mfb-chip" data-filter="rim" data-value="15">R15</button>
-                    <button class="mfb-chip" data-filter="rim" data-value="16">R16</button>
-                    <button class="mfb-chip" data-filter="rim" data-value="17">R17</button>
-                    <button class="mfb-chip" data-filter="rim" data-value="18">R18</button>
-                    <button class="mfb-chip" data-filter="rim" data-value="20">R20</button>
-                    <button class="mfb-chip" data-filter="rim" data-value="24">R24</button>
+            <!-- Fila 2: Toolbar técnica — Botón Tu Carro + Selector Segmentado de Rin -->
+            <div class="mfb-row mfb-toolbar-row" id="mfb-rim-row">
+                <div class="mfb-toolbar-inner">
+                    <button type="button" class="mfb-vehicle-trigger" id="mfb-vehicle-btn">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-2 4C1.2 12.3 1 12.6 1 13v3c0 .6.4 1 1 1h2"/>
+                            <circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>
+                        </svg>
+                        <span>Tu Carro</span>
+                        <svg class="mfb-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </button>
+                    <span class="mfb-vdivider" aria-hidden="true"></span>
+                    <span class="mfb-label">RIN</span>
+                    <div class="mfb-scroll mfb-segment-scroll">
+                        <div class="mfb-segment-track">
+                            <button type="button" class="mfb-chip mfb-seg active" data-filter="rim" data-value="">Todos</button>
+                            <button type="button" class="mfb-chip mfb-seg" data-filter="rim" data-value="13">13"</button>
+                            <button type="button" class="mfb-chip mfb-seg" data-filter="rim" data-value="14">14"</button>
+                            <button type="button" class="mfb-chip mfb-seg" data-filter="rim" data-value="15">15"</button>
+                            <button type="button" class="mfb-chip mfb-seg" data-filter="rim" data-value="16">16"</button>
+                            <button type="button" class="mfb-chip mfb-seg" data-filter="rim" data-value="17">17"</button>
+                            <button type="button" class="mfb-chip mfb-seg" data-filter="rim" data-value="18">18"</button>
+                            <button type="button" class="mfb-chip mfb-seg" data-filter="rim" data-value="20">20"</button>
+                            <button type="button" class="mfb-chip mfb-seg" data-filter="rim" data-value="24">24"</button>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <!-- Terreno (sólo cuando categoría es Cauchos y rin ≥15) -->
-            <div class="mfb-row hidden" id="mfb-terrain-row">
-                <div class="mfb-scroll">
-                    <span class="mfb-label">Terreno</span>
-                    <button class="mfb-chip active" data-filter="terrain" data-value="">Todos</button>
-                    <button class="mfb-chip" data-filter="terrain" data-value="HT">HT</button>
-                    <button class="mfb-chip" data-filter="terrain" data-value="AT">AT</button>
-                    <button class="mfb-chip" data-filter="terrain" data-value="MT">MT</button>
+            <!-- Fila 3: Selector Segmentado de Terreno (sólo cuando categoría es Cauchos y rin ≥15) -->
+            <div class="mfb-row mfb-toolbar-row mfb-terrain-bar hidden" id="mfb-terrain-row">
+                <div class="mfb-toolbar-inner">
+                    <span class="mfb-label">TERRENO</span>
+                    <div class="mfb-scroll mfb-segment-scroll">
+                        <div class="mfb-segment-track">
+                            <button type="button" class="mfb-chip mfb-seg active" data-filter="terrain" data-value="">Todos</button>
+                            <button type="button" class="mfb-chip mfb-seg" data-filter="terrain" data-value="HT">HT Carretera</button>
+                            <button type="button" class="mfb-chip mfb-seg" data-filter="terrain" data-value="AT">AT Mixto</button>
+                            <button type="button" class="mfb-chip mfb-seg" data-filter="terrain" data-value="MT">MT Barro</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -672,7 +725,19 @@ import '../styles/style.css';
                 </div>
             </div>
 
+            <!-- ══════════ MÁS BUSCADOS HOY (VITRINA HORIZONTAL ESTILO PROPUESTA 2) ══════════ -->
+            <section class="home-featured-section" id="home-featured-section">
+                <div class="hfs-header">
+                    <h2 class="hfs-title">Más buscados hoy</h2>
+                    <button type="button" class="hfs-link" id="hfs-see-all-btn">Ver todo</button>
+                </div>
+                <div class="hfs-track" id="home-featured-track">
+                    <!-- Mini-tarjetas inyectadas dinámicamente con stock real -->
+                </div>
+            </section>
+
             <div class="content-header">
+                <h2 class="catalog-heading" id="catalog-heading">Catálogo disponible</h2>
                 <span id="result-count" class="result-count">— productos</span>
             </div>
 
@@ -692,19 +757,19 @@ import '../styles/style.css';
 
     </div>
 
-    <!-- ══════════ PRODUCT DETAIL MODAL (APP STYLE) ══════════ -->
+    <!-- ══════════ PRODUCT DETAIL MODAL (ESTILO BOCETO C) ══════════ -->
     <div id="image-zoom-modal" class="zoom-modal hidden" role="dialog" aria-modal="true">
         <div class="zoom-modal-backdrop" id="zoom-modal-backdrop"></div>
         <div class="zoom-modal-content app-modal-view">
             <!-- 1. TOP HEADER -->
             <header class="app-modal-header">
                 <button id="zoom-modal-close" class="app-btn-back" aria-label="Volver al catálogo">
-                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="19" y1="12" x2="5" y2="12"></line>
                         <polyline points="12 19 5 12 12 5"></polyline>
                     </svg>
                 </button>
-                <button class="app-btn-icon" id="zoom-btn-fav" aria-label="Favorito">
+                <button class="app-btn-icon" id="zoom-btn-fav" aria-label="Guardar favorito">
                     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
                     </svg>
@@ -712,113 +777,109 @@ import '../styles/style.css';
             </header>
 
             <div class="app-modal-scrollable">
-                <!-- 2. HERO IMAGE AREA -->
-                <section class="app-hero-section">
-                    <div class="app-badge-nuevo">NUEVO</div>
-                    
-                    <div class="zoom-img-container app-hero-img-box" id="zoom-img-container">
-                        <img id="zoom-target-img" src="" alt="Producto" class="zoom-img" />
-                        <div class="zoom-hint">Toca para ampliar foto</div>
-                    </div>
-
-                    <div class="app-hero-floating-right">
-                        <div class="app-hero-price" id="zoom-hero-price">209$</div>
-                        <div class="app-hero-stock">
-                            <span class="stock-num" id="zoom-hero-stock-num">100</span>
-                            <span class="stock-dot">🟢</span>
-                        </div>
-                    </div>
-
-
-                </section>
-
-                <!-- 3. SHEET / SPECS CARD -->
-                <section class="app-modal-sheet">
+                <!-- 2. TÍTULO Y MARCA ARRIBA DE LA FOTO (ESTILO BOCETO C) -->
+                <div class="app-detail-head">
+                    <h2 class="app-product-fulltitle" id="zoom-modal-title">Producto</h2>
                     <div class="app-brand-wrapper">
                         <img id="zoom-modal-brand-logo" class="app-brand-logo hidden" src="" alt="Marca" />
                         <span class="app-brand-title" id="zoom-modal-brand"></span>
+                        <span class="app-product-subtitle" id="zoom-modal-size"></span>
                     </div>
-                    <h2 class="app-product-fulltitle" id="zoom-modal-title">LT285/75R16 10PR R/T 121/118R EC TL RWL</h2>
-                    <div class="app-product-subtitle" id="zoom-modal-size">FUJISAKI - RT RAZE</div>
+                </div>
 
-                    <!-- SPECS ROW (5 COLUMNS — Caucho) -->
+                <!-- 3. FOTO ENMARCADA CON LUPA DISCRETA -->
+                <section class="app-hero-section">
+                    <div class="zoom-img-container app-hero-img-box" id="zoom-img-container">
+                        <img id="zoom-target-img" src="" alt="Producto" class="zoom-img" />
+                        <span class="zoom-hint zoom-icon-pill" aria-hidden="true" title="Ampliar foto">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                <line x1="11" y1="8" x2="11" y2="14"></line>
+                                <line x1="8" y1="11" x2="14" y2="11"></line>
+                            </svg>
+                        </span>
+                    </div>
+                </section>
+
+                <!-- 4. PRECIO, STOCK, TABLA DE ESPECIFICACIONES Y MARCA -->
+                <section class="app-modal-sheet">
+                    <div class="app-price-block">
+                        <div class="app-price-line">
+                            <span class="app-hero-price" id="zoom-hero-price">$0.00</span>
+                            <span class="app-price-ref-tag">Ref. BCV</span>
+                        </div>
+                        <div class="app-stock-line">
+                            <svg class="app-stock-check" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                            </svg>
+                            <span>Stock disponible en tienda</span>
+                            <span class="app-stock-count">(<span id="zoom-hero-stock-num">0</span> uds)</span>
+                        </div>
+                    </div>
+
+                    <!-- TABLA DE ESPECIFICACIONES 2 COLUMNAS (ESTILO BOCETO C) -->
                     <div class="app-specs-row" id="zoom-specs-row">
                         <div class="app-spec-col">
-                            <span class="spec-label" id="zoom-spec-label-1">MEDIDA</span>
-                            <span class="spec-val" id="zoom-spec-medida">285/75</span>
+                            <span class="spec-label" id="zoom-spec-label-1">Medida</span>
+                            <span class="spec-val" id="zoom-spec-medida">—</span>
                         </div>
                         <div class="app-spec-col">
-                            <span class="spec-label" id="zoom-spec-label-2">RIN</span>
-                            <span class="spec-val" id="zoom-spec-rin">R16</span>
+                            <span class="spec-label" id="zoom-spec-label-2">Rin</span>
+                            <span class="spec-val" id="zoom-spec-rin">—</span>
                         </div>
                         <div class="app-spec-col">
-                            <span class="spec-label" id="zoom-spec-label-3">TERRENO</span>
-                            <span class="spec-val" id="zoom-spec-terreno">R/T</span>
+                            <span class="spec-label" id="zoom-spec-label-3">Terreno</span>
+                            <span class="spec-val" id="zoom-spec-terreno">—</span>
                         </div>
                         <div class="app-spec-col">
-                            <span class="spec-label" id="zoom-spec-label-4">TREADWEAR</span>
-                            <span class="spec-val" id="zoom-spec-und">380</span>
+                            <span class="spec-label" id="zoom-spec-label-4">Treadwear</span>
+                            <span class="spec-val" id="zoom-spec-und">—</span>
                         </div>
                         <div class="app-spec-col" id="zoom-spec-col-venc">
-                            <span class="spec-label" id="zoom-spec-label-5">FABRIC.</span>
+                            <span class="spec-label" id="zoom-spec-label-5">Fabricación</span>
                             <span class="spec-val" id="zoom-spec-venc">—</span>
                         </div>
                     </div>
 
-                    <hr class="app-sheet-divider" />
-
                     <!-- SOBRE ESTA MARCA -->
                     <div id="zoom-modal-desc-box" class="app-desc-box hidden">
                         <div class="zoom-desc-header">
-                            <svg class="zoom-desc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <line x1="12" y1="16" x2="12" y2="12"></line>
-                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
-                            </svg>
                             <span>Sobre esta marca</span>
                         </div>
                         <p id="zoom-modal-desc" class="zoom-desc-text"></p>
                     </div>
-
                 </section>
             </div>
 
             <!-- 5. STICKY BOTTOM ACTION BAR -->
             <footer class="app-modal-footer">
-                <div class="app-footer-stock-row">
+                <div class="app-footer-top-row">
                     <div class="footer-stock-left">
-                        <span>Cant. actual: <strong id="zoom-footer-stock">100</strong></span>
-                        <div class="footer-bcv" id="zoom-footer-bcv">Ref. BCV: $0.00</div>
+                        <span>Disponibles: <strong id="zoom-footer-stock">0</strong></span>
+                        <span class="footer-bcv" id="zoom-footer-bcv">Ref. BCV: $0.00</span>
                     </div>
-                </div>
-
-                <!-- SELECTOR DE CANTIDAD -->
-                <div class="cart-qty-row">
-                    <span class="cart-qty-label">Unidades</span>
-                    <div class="cart-qty-control">
-                        <button class="cart-qty-btn" id="modal-qty-minus" aria-label="Restar">−</button>
-                        <span class="cart-qty-num" id="modal-qty-num">1</span>
-                        <button class="cart-qty-btn" id="modal-qty-plus" aria-label="Sumar">+</button>
+                    <div class="cart-qty-row">
+                        <span class="cart-qty-label">Cant.</span>
+                        <div class="cart-qty-control">
+                            <button type="button" class="cart-qty-btn" id="modal-qty-minus" aria-label="Restar">−</button>
+                            <span class="cart-qty-num" id="modal-qty-num">1</span>
+                            <button type="button" class="cart-qty-btn" id="modal-qty-plus" aria-label="Sumar">+</button>
+                        </div>
                     </div>
                 </div>
 
                 <div class="app-footer-actions app-footer-actions--dual">
-                    <button id="zoom-add-cart-btn" class="app-btn-addcart">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <a id="zoom-modal-wa-btn" href="#" target="_blank" rel="noopener" class="app-btn-apartar">
+                        <span>Hacer Cita por WhatsApp</span>
+                    </a>
+                    <button type="button" id="zoom-add-cart-btn" class="app-btn-addcart">
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle>
                             <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
                         </svg>
                         <span>Agregar al Carrito</span>
                     </button>
-                    <a id="zoom-modal-wa-btn" href="#" target="_blank" class="app-btn-apartar app-btn-apartar--secondary">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                            <line x1="16" y1="2" x2="16" y2="6"></line>
-                            <line x1="8" y1="2" x2="8" y2="6"></line>
-                            <line x1="3" y1="10" x2="21" y2="10"></line>
-                        </svg>
-                        <span>Agendar Cita</span>
-                    </a>
                 </div>
             </footer>
         </div>
@@ -863,39 +924,38 @@ import '../styles/style.css';
         </div>
     </div>
 
-    <!-- ══════════ MOBILE BOTTOM NAV ══════════ -->
+    <!-- ══════════ MOBILE BOTTOM NAV (ESTILO BOCETO C) ══════════ -->
     <nav class="mobile-bottom-nav">
-        <a href="#" class="mob-nav-item" id="mob-nav-home">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        <a href="#" class="mob-nav-item active" id="mob-nav-home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
                 stroke-linejoin="round">
                 <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
                 <polyline points="9 22 9 12 15 12 15 22"></polyline>
             </svg>
             <span>Inicio</span>
         </a>
-        <a href="#" class="mob-nav-item" id="mob-nav-search">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <span>Buscar</span>
-        </a>
         <a href="#" class="mob-nav-item" id="mob-nav-cats">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
                 stroke-linejoin="round">
-                <line x1="8" y1="6" x2="21" y2="6"></line>
-                <line x1="8" y1="12" x2="21" y2="12"></line>
-                <line x1="8" y1="18" x2="21" y2="18"></line>
-                <line x1="3" y1="6" x2="3.01" y2="6"></line>
-                <line x1="3" y1="12" x2="3.01" y2="12"></line>
-                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
             </svg>
             <span>Categorías</span>
         </a>
+        <a href="#" class="mob-nav-item" id="mob-nav-vehicle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-2 4C1.2 12.3 1 12.6 1 13v3c0 .6.4 1 1 1h2"/>
+                <circle cx="7" cy="17" r="2"></circle>
+                <circle cx="17" cy="17" r="2"></circle>
+            </svg>
+            <span>Tu Carro</span>
+        </a>
         <a href="#" class="mob-nav-item mob-nav-cart" id="mob-nav-cart">
             <div class="mob-cart-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle>
                     <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
                 </svg>
